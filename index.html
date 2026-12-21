@@ -3,38 +3,323 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="درس تفاعلي في قصيدة نصائح طبيب للشاعر أحمد الفارسي، للصف الخامس، من إعداد الأستاذ خليل البلوشي">
+    <meta name="theme-color" content="#052e2b">
     <title>نصائح طبيب - درس تفاعلي</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --deep: #052e2b;
+            --teal: #065f46;
+            --teal-bright: #0f766e;
+            --gold: #c9a227;
+            --gold-light: #e7c65a;
+            --cream: #fffaf0;
+            --ink: #17332e;
+        }
         * { font-family: 'Tajawal', sans-serif; }
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+        body {
+            color: var(--ink);
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 12% 0%, rgba(201, 162, 39, 0.16), transparent 32rem),
+                radial-gradient(circle at 88% 18%, rgba(15, 118, 110, 0.14), transparent 30rem),
+                linear-gradient(160deg, #fffaf0 0%, #ecfdf5 48%, #ccfbf1 100%);
+        }
+        ::selection { background: rgba(201, 162, 39, 0.35); }
+
+        /* ===== هيكل الدرس ===== */
+        #app {
+            padding: clamp(0.75rem, 3vw, 2.5rem);
+            padding-bottom: calc(clamp(1rem, 3vw, 2.5rem) + env(safe-area-inset-bottom));
+        }
+        .lesson-shell {
+            width: min(100%, 72rem);
+            margin-inline: auto;
+        }
+        @media (min-width: 1280px) {
+            .lesson-shell { width: min(100%, 74rem); }
+            #content { font-size: 1.05rem; }
+        }
+
+        /* ===== الترويسة بهوية القناة ===== */
+        .lesson-header {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            margin-bottom: clamp(1rem, 3vw, 1.75rem);
+            padding: clamp(1.4rem, 4vw, 2.75rem);
+            border: 1px solid rgba(231, 198, 90, 0.6);
+            border-radius: clamp(1.25rem, 4vw, 2rem);
+            background:
+                radial-gradient(circle at 15% 0%, rgba(231, 198, 90, 0.32), transparent 34%),
+                linear-gradient(135deg, var(--deep) 0%, var(--teal) 55%, var(--teal-bright) 100%);
+            box-shadow: 0 24px 50px rgba(5, 46, 43, 0.28);
+            color: #fff;
+            text-align: center;
+        }
+        .lesson-header::before {
+            content: "ض";
+            position: absolute;
+            z-index: -1;
+            inset-inline-end: -0.12em;
+            top: -0.38em;
+            font-family: 'Amiri', serif;
+            font-size: clamp(9rem, 24vw, 15rem);
+            line-height: 1;
+            color: rgba(255, 250, 240, 0.09);
+            pointer-events: none;
+        }
+        .lesson-header::after {
+            content: "";
+            position: absolute;
+            inset-inline: clamp(1.5rem, 8vw, 6rem);
+            bottom: 0.65rem;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            opacity: 0.85;
+            pointer-events: none;
+        }
+        .lesson-header h1 {
+            color: var(--cream);
+            margin-bottom: 0.35rem;
+            font-size: clamp(2.1rem, 6vw, 3.6rem);
+            line-height: 1.35;
+            text-wrap: balance;
+        }
+        .lesson-header h1 span { font-size: 0.92em; }
+        .lesson-header p:nth-of-type(1) {
+            color: #fef3c7;
+            font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+            line-height: 1.9;
+        }
+        .lesson-header p:nth-of-type(2) {
+            color: #ccfbf1;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            line-height: 1.9;
+        }
+
+        /* ===== أزرار الأقسام: لمس مريح على كل الشاشات ===== */
+        #nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.6rem;
+            margin-top: clamp(1.1rem, 3vw, 1.75rem);
+        }
+        .section-btn {
+            min-height: 3.25rem;
+            padding: 0.65rem 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+            line-height: 1.5;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .section-btn.active {
+            background: linear-gradient(180deg, #fffdf5, #fef3c7);
+            color: var(--teal);
+            box-shadow: 0 0 0 2px var(--gold-light), 0 12px 26px rgba(0, 0, 0, 0.22);
+            transform: none;
+        }
+        .section-btn.completed {
+            background: linear-gradient(180deg, var(--gold-light), var(--gold));
+            color: var(--deep);
+        }
+        @media (max-width: 639px) {
+            .section-btn:last-child { grid-column: span 2; }
+        }
+        @media (min-width: 640px) {
+            #nav-buttons {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .section-btn { flex: 1 1 8.5rem; max-width: 11rem; }
+        }
+
+        /* ===== شريط التقدم ===== */
+        .lesson-progress {
+            height: 1rem;
+            margin-bottom: clamp(1rem, 3vw, 1.75rem);
+            border: 1px solid #a7d7c5;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.88);
+        }
+        #progress-bar {
+            background: linear-gradient(90deg, var(--gold-light), #34d399, var(--teal-bright));
+        }
+
+        /* ===== محتوى الأقسام ===== */
+        #content { min-width: 0; }
+        #content h2 {
+            font-size: clamp(1.55rem, 4vw, 2.2rem);
+            line-height: 1.55;
+            text-wrap: balance;
+        }
+        #content h3 {
+            font-size: clamp(1.15rem, 2.8vw, 1.45rem);
+            line-height: 1.7;
+        }
+        #content p,
+        #content li { line-height: 1.95; }
+        #content button {
+            min-height: 3.25rem;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 3px;
+        }
         .animate-fadeIn { animation: fadeIn 0.5s ease-out; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .section-btn.active { background: white; color: #059669; box-shadow: 0 10px 25px rgba(0,0,0,0.1); transform: scale(1.05); }
-        .section-btn.completed { background: #4ade80; color: white; }
-        .verse-box { 
-            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-            border-right: 4px solid #22c55e;
-        }
-        .card-hover { transition: all 0.3s ease; }
-        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
         @keyframes heartbeat {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.1); }
         }
         .heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
-        .advice-card { transition: all 0.3s ease; }
-        .advice-card:hover { transform: scale(1.02); }
+        .card-hover,
+        .advice-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        @media (hover: hover) and (pointer: fine) {
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 30px rgba(5, 46, 43, 0.16);
+            }
+            .advice-card:hover { transform: translateY(-4px) scale(1.01); }
+        }
+        @media (hover: none) {
+            .card-hover:hover,
+            .advice-card:hover { transform: none; }
+        }
+
+        /* ===== الأبيات: خط شعري وارتفاع سطر يحفظ التشكيل ===== */
+        .verse-box {
+            background: linear-gradient(135deg, var(--cream) 0%, #dcfce7 100%);
+            border-right: 5px solid var(--gold);
+            box-shadow: 0 6px 18px rgba(5, 46, 43, 0.08);
+        }
+        .verse-grid {
+            display: grid;
+            gap: 0.35rem 1.5rem;
+        }
+        @media (min-width: 1024px) {
+            .verse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        .verse-box p,
+        .verse-line {
+            font-family: 'Amiri', 'Tajawal', serif;
+            font-weight: 700;
+            color: #123c35;
+            text-align: center;
+            text-wrap: balance;
+            overflow-wrap: anywhere;
+        }
+        .verse-box p {
+            font-size: clamp(1.3rem, 3.4vw, 1.75rem);
+            line-height: 2.15;
+        }
+        .verse-line {
+            font-size: clamp(1.15rem, 3vw, 1.45rem);
+            line-height: 2.1;
+        }
+
+        /* ===== الجدول وأزرار التنقل بين الأقسام ===== */
+        #content .overflow-x-auto {
+            border: 1px solid #bbf7d0;
+            border-radius: 1rem;
+            -webkit-overflow-scrolling: touch;
+        }
+        .lesson-table {
+            width: 100%;
+            font-size: clamp(0.98rem, 2.4vw, 1.08rem);
+        }
+        .lesson-table th,
+        .lesson-table td {
+            padding: 0.85rem 1rem;
+            line-height: 1.8;
+        }
+        .lesson-table th { color: var(--deep); }
+        .lesson-nav-actions { gap: 0.75rem; }
+        @media (max-width: 560px) {
+            .lesson-nav-actions { flex-direction: column-reverse; }
+            .lesson-nav-actions button { width: 100%; }
+        }
+
+        /* ===== التذييل ===== */
+        .lesson-footer {
+            margin-top: clamp(1.5rem, 4vw, 2.5rem);
+            padding-top: 1rem;
+            border-top: 1px solid rgba(201, 162, 39, 0.45);
+            color: #47635c;
+            font-weight: 700;
+        }
+        .lesson-footer::before {
+            content: "ض";
+            display: block;
+            margin-bottom: 0.15rem;
+            font-family: 'Amiri', serif;
+            font-size: 1.7rem;
+            line-height: 1.2;
+            color: var(--gold);
+        }
+
+        /* ===== الجوال: مسافات وخطوط أخف دون ازدحام ===== */
+        @media (max-width: 640px) {
+            #app { padding: 0.65rem 0.65rem 1.5rem; }
+            .lesson-header { border-radius: 1.25rem; }
+            #content .p-8 { padding: 1.15rem; }
+            #content .p-6 { padding: 1.05rem; }
+            #content .p-5 { padding: 1rem; }
+            #content .text-6xl { font-size: 3.25rem; }
+            #content .text-3xl { font-size: 1.7rem; }
+            #content .text-2xl { font-size: 1.45rem; }
+            #content .text-xl { font-size: 1.2rem; }
+            #content .text-lg { font-size: 1.05rem; }
+        }
+
+        /* ===== تقليل الحركة والطباعة ===== */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        @media print {
+            body { background: #fff; }
+            #app { padding: 0; }
+            .lesson-shell { width: 100%; }
+            #nav-buttons,
+            .lesson-progress,
+            #content button { display: none !important; }
+            .lesson-header { box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+            .verse-box,
+            .advice-card { break-inside: avoid; }
+        }
     </style>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
     <div id="app" class="p-4 md:p-8">
-        <div class="max-w-4xl mx-auto">
+        <div class="lesson-shell">
             <!-- Header -->
-            <div class="bg-gradient-to-r from-green-600 via-emerald-600 to-teal-600 rounded-2xl p-6 mb-6 shadow-xl">
+            <div class="lesson-header">
                 <h1 class="text-3xl md:text-4xl font-bold text-white text-center mb-2">
                     <span class="text-4xl">🩺</span> نصائح طبيب
                 </h1>
@@ -46,7 +331,7 @@
             </div>
 
             <!-- Progress Bar -->
-            <div class="bg-white rounded-full h-4 mb-6 shadow-inner overflow-hidden">
+            <div class="lesson-progress bg-white rounded-full shadow-inner overflow-hidden">
                 <div id="progress-bar" class="h-full bg-gradient-to-r from-green-400 to-emerald-500 transition-all duration-500 rounded-full" style="width: 0%"></div>
             </div>
 
@@ -54,7 +339,7 @@
             <div id="content" class="animate-fadeIn"></div>
 
             <!-- Footer -->
-            <div class="text-center text-gray-500 text-sm mt-8 pb-4">
+            <div class="lesson-footer text-center text-sm pb-4">
                من إعداد : الأستاذ خليل البلوشي
             </div>
         </div>
@@ -281,9 +566,9 @@
                                     <div class="flex items-center gap-2 mb-2">
                                         <span class="bg-emerald-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">${v.num}</span>
                                     </div>
-                                    <div class="grid md:grid-cols-2 gap-4">
-                                        <p class="text-lg text-gray-800 font-bold text-center md:text-right">${v.first}</p>
-                                        <p class="text-lg text-gray-800 font-bold text-center md:text-right">${v.second}</p>
+                                    <div class="verse-grid">
+                                        <p>${v.first}</p>
+                                        <p>${v.second}</p>
                                     </div>
                                 </div>
                             `).join('')}
@@ -296,7 +581,7 @@
                         </div>
                     </div>
 
-                    <div class="flex gap-4">
+                    <div class="flex gap-4 lesson-nav-actions">
                         <button onclick="goToSection(0)" class="flex-1 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition-all">→ السابق</button>
                         <button onclick="markComplete(1); goToSection(2);" class="flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold rounded-xl hover:from-emerald-600 hover:to-teal-600 transition-all">شرح الأبيات ←</button>
                     </div>
@@ -322,7 +607,7 @@
                                         <span class="text-sm text-blue-600 font-bold">البيت ${v.num}</span>
                                     </div>
                                     <div class="bg-blue-50 rounded-lg p-3 mb-3">
-                                        <p class="text-gray-800 font-bold text-center">${v.first} *** ${v.second}</p>
+                                        <p class="verse-line">${v.first} *** ${v.second}</p>
                                     </div>
                                     <div class="bg-green-50 rounded-lg p-3 border border-green-200">
                                         <p class="text-sm text-green-700"><strong>الشرح:</strong> ${verseExplanations[i].explanation}</p>
@@ -332,7 +617,7 @@
                         </div>
                     </div>
 
-                    <div class="flex gap-4">
+                    <div class="flex gap-4 lesson-nav-actions">
                         <button onclick="goToSection(1)" class="flex-1 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition-all">→ السابق</button>
                         <button onclick="markComplete(2); goToSection(3);" class="flex-1 py-3 bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-bold rounded-xl hover:from-blue-600 hover:to-indigo-600 transition-all">النصائح الطبية ←</button>
                     </div>
@@ -352,7 +637,7 @@
                             </p>
                         </div>
 
-                        <div class="grid md:grid-cols-2 gap-4">
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                             ${healthAdvices.map(advice => `
                                 <div class="advice-card bg-white rounded-xl p-5 border-2 border-rose-200 shadow-md">
                                     <div class="text-4xl text-center mb-3">${advice.icon}</div>
@@ -368,7 +653,7 @@
                         <div class="mt-6 bg-gradient-to-r from-green-100 to-emerald-100 rounded-xl p-5 border-2 border-green-300">
                             <h3 class="text-lg font-bold text-green-700 mb-3 text-center">🎯 السبب والنتيجة</h3>
                             <div class="overflow-x-auto">
-                                <table class="w-full">
+                                <table class="w-full lesson-table">
                                     <thead>
                                         <tr class="bg-green-200">
                                             <th class="p-3 text-right">السبب</th>
@@ -398,7 +683,7 @@
                         </div>
                     </div>
 
-                    <div class="flex gap-4">
+                    <div class="flex gap-4 lesson-nav-actions">
                         <button onclick="goToSection(2)" class="flex-1 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition-all">→ السابق</button>
                         <button onclick="markComplete(3); goToSection(4);" class="flex-1 py-3 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold rounded-xl hover:from-rose-600 hover:to-pink-600 transition-all">التحليل الأدبي ←</button>
                     </div>
@@ -544,7 +829,7 @@
                         </div>
                     </div>
 
-                    <div class="flex gap-4">
+                    <div class="flex gap-4 lesson-nav-actions">
                         <button onclick="goToSection(3)" class="flex-1 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition-all">→ السابق</button>
                         <button onclick="markComplete(4); goToSection(5);" class="flex-1 py-3 bg-gradient-to-r from-purple-500 to-violet-500 text-white font-bold rounded-xl hover:from-purple-600 hover:to-violet-600 transition-all">الاختبار ←</button>
                     </div>
@@ -596,7 +881,7 @@
                             ${state.score === quizQuestions.length ? 'ممتاز! إجابات كاملة 🌟' : 
                              state.score >= quizQuestions.length * 0.7 ? 'أداء رائع! استمر 👏' : 'راجع الدرس وحاول مرة أخرى 💪'}
                         </div>
-                        <div class="flex gap-4">
+                        <div class="flex gap-4 lesson-nav-actions">
                             <button onclick="resetQuiz()" class="flex-1 py-3 bg-amber-500 text-white font-bold rounded-xl hover:bg-amber-600 transition-all">أعد الاختبار</button>
                             <button onclick="goToSection(6)" class="flex-1 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold rounded-xl hover:from-amber-600 hover:to-orange-600 transition-all">الحفظ ←</button>
                         </div>
@@ -608,7 +893,7 @@
             return `
                 <div class="space-y-6 animate-fadeIn">
                     <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-2xl p-6 border-2 border-indigo-200">
-                        <div class="flex justify-between items-center mb-6">
+                        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
                             <h2 class="text-2xl font-bold text-indigo-800">✅ اختبر فهمك</h2>
                             <div class="bg-indigo-500 text-white px-4 py-2 rounded-full font-bold">${state.currentQuizIndex + 1} / ${quizQuestions.length}</div>
                         </div>
@@ -670,7 +955,7 @@
                             <div class="space-y-2">
                                 ${verses.map(v => `
                                     <div class="bg-teal-50 rounded-lg p-3 text-center">
-                                        <p class="text-gray-800">${v.first} <span class="text-teal-500">***</span> ${v.second}</p>
+                                        <p class="verse-line">${v.first} <span class="text-teal-500">***</span> ${v.second}</p>
                                     </div>
                                 `).join('')}
                             </div>
