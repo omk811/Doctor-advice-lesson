@@ -1,1064 +1,621 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="درس تفاعلي في قصيدة نصائح طبيب للشاعر أحمد الفارسي، للصف الخامس، من إعداد الأستاذ خليل البلوشي">
-    <meta name="theme-color" content="#052e2b">
-    <title>نصائح طبيب - درس تفاعلي</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --deep: #052e2b;
-            --teal: #065f46;
-            --teal-bright: #0f766e;
-            --gold: #c9a227;
-            --gold-light: #e7c65a;
-            --cream: #fffaf0;
-            --ink: #17332e;
-        }
-        * { font-family: 'Tajawal', sans-serif; }
-        html {
-            scroll-behavior: smooth;
-            -webkit-text-size-adjust: 100%;
-            text-size-adjust: 100%;
-        }
-        body {
-            color: var(--ink);
-            overflow-x: hidden;
-            background:
-                radial-gradient(circle at 12% 0%, rgba(201, 162, 39, 0.16), transparent 32rem),
-                radial-gradient(circle at 88% 18%, rgba(15, 118, 110, 0.14), transparent 30rem),
-                linear-gradient(160deg, #fffaf0 0%, #ecfdf5 48%, #ccfbf1 100%);
-        }
-        ::selection { background: rgba(201, 162, 39, 0.35); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="درس تفاعلي في قصيدة نصائح طبيب للشاعر أحمد الفارسي، للصف الخامس، من إعداد الأستاذ خليل البلوشي">
+<meta name="theme-color" content="#073b5a">
+<title>نصائح طبيب - عرض صفي تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#073b5a; --sky:#0ea5e9; --sky-soft:#e0f2fe; --coral:#ff6b5e; --coral-dark:#e04a3e;
+  --sun:#ffc93c; --paper:#f7fcff; --ink:#123a52; --muted:#4b6b80;
+  --good:#0e9f6e; --bad:#e23b3b;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#04263c;color:var(--ink);overflow:hidden}
+button{cursor:pointer;border:none;background:none;color:inherit}
+a{text-decoration:none}
 
-        /* ===== هيكل الدرس ===== */
-        #app {
-            padding: clamp(0.75rem, 3vw, 2.5rem);
-            padding-bottom: calc(clamp(1rem, 3vw, 2.5rem) + env(safe-area-inset-bottom));
-        }
-        .lesson-shell {
-            width: min(100%, 72rem);
-            margin-inline: auto;
-        }
-        @media (min-width: 1280px) {
-            .lesson-shell { width: min(100%, 74rem); }
-            #content { font-size: 1.05rem; }
-        }
+/* ===== مسرح العرض 16:9 ===== */
+#stage-wrap{height:100dvh;display:flex;align-items:center;justify-content:center;background:
+  radial-gradient(circle at 15% 10%,rgba(14,165,233,.35),transparent 40rem),
+  radial-gradient(circle at 85% 90%,rgba(255,107,94,.28),transparent 40rem),#04263c}
+#stage{position:relative;width:min(100vw,177.78dvh);height:min(56.25vw,100dvh);
+  container-type:size;overflow:hidden;background:var(--paper);box-shadow:0 0 8cqw rgba(0,0,0,.45)}
+.slide{position:absolute;inset:0;padding:5.2cqh 6cqw 11cqh;display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transform:translateX(-2.5cqw);transition:opacity .45s ease,transform .45s ease;overflow:hidden}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide-body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;position:relative;z-index:2}
 
-        /* ===== الترويسة بهوية القناة ===== */
-        .lesson-header {
-            position: relative;
-            isolation: isolate;
-            overflow: hidden;
-            margin-bottom: clamp(1rem, 3vw, 1.75rem);
-            padding: clamp(1.4rem, 4vw, 2.75rem);
-            border: 1px solid rgba(231, 198, 90, 0.6);
-            border-radius: clamp(1.25rem, 4vw, 2rem);
-            background:
-                radial-gradient(circle at 15% 0%, rgba(231, 198, 90, 0.32), transparent 34%),
-                linear-gradient(135deg, var(--deep) 0%, var(--teal) 55%, var(--teal-bright) 100%);
-            box-shadow: 0 24px 50px rgba(5, 46, 43, 0.28);
-            color: #fff;
-            text-align: center;
-        }
-        .lesson-header::before {
-            content: "ض";
-            position: absolute;
-            z-index: -1;
-            inset-inline-end: -0.12em;
-            top: -0.38em;
-            font-family: 'Amiri', serif;
-            font-size: clamp(9rem, 24vw, 15rem);
-            line-height: 1;
-            color: rgba(255, 250, 240, 0.09);
-            pointer-events: none;
-        }
-        .lesson-header::after {
-            content: "";
-            position: absolute;
-            inset-inline: clamp(1.5rem, 8vw, 6rem);
-            bottom: 0.65rem;
-            height: 3px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
-            opacity: 0.85;
-            pointer-events: none;
-        }
-        .lesson-header h1 {
-            color: var(--cream);
-            margin-bottom: 0.35rem;
-            font-size: clamp(2.1rem, 6vw, 3.6rem);
-            line-height: 1.35;
-            text-wrap: balance;
-        }
-        .lesson-header h1 span { font-size: 0.92em; }
-        .lesson-header p:nth-of-type(1) {
-            color: #fef3c7;
-            font-size: clamp(1.05rem, 2.6vw, 1.35rem);
-            line-height: 1.9;
-        }
-        .lesson-header p:nth-of-type(2) {
-            color: #ccfbf1;
-            font-size: clamp(0.9rem, 2vw, 1rem);
-            line-height: 1.9;
-        }
+/* زخارف عضوية بأسلوب كانفا */
+.blob{position:absolute;border-radius:50%;z-index:0;pointer-events:none}
+.blob-sky{width:34cqw;height:34cqw;background:var(--sky-soft);top:-18cqw;inset-inline-start:-10cqw}
+.blob-sun{width:15cqw;height:15cqw;background:#fff3cf;bottom:-8cqw;inset-inline-end:6cqw}
+.ring{position:absolute;border:1.1cqw solid var(--sun);border-radius:50%;z-index:0;pointer-events:none}
+.dots{position:absolute;z-index:0;pointer-events:none;width:16cqw;height:9cqh;
+  background-image:radial-gradient(var(--coral) 0.55cqw,transparent 0.62cqw);background-size:2.6cqw 3cqh;opacity:.55}
+.wave{position:absolute;bottom:0;left:0;width:100%;height:7cqh;z-index:0;pointer-events:none}
 
-        /* ===== أزرار الأقسام: لمس مريح على كل الشاشات ===== */
-        #nav-buttons {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.6rem;
-            margin-top: clamp(1.1rem, 3vw, 1.75rem);
-        }
-        .section-btn {
-            min-height: 3.25rem;
-            padding: 0.65rem 0.8rem;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.16);
-            color: #fff;
-            font-weight: 700;
-            font-size: clamp(0.95rem, 2.2vw, 1.05rem);
-            line-height: 1.5;
-            cursor: pointer;
-            touch-action: manipulation;
-        }
-        .section-btn.active {
-            background: linear-gradient(180deg, #fffdf5, #fef3c7);
-            color: var(--teal);
-            box-shadow: 0 0 0 2px var(--gold-light), 0 12px 26px rgba(0, 0, 0, 0.22);
-            transform: none;
-        }
-        .section-btn.completed {
-            background: linear-gradient(180deg, var(--gold-light), var(--gold));
-            color: var(--deep);
-        }
-        @media (max-width: 639px) {
-            .section-btn:last-child { grid-column: span 2; }
-        }
-        @media (min-width: 640px) {
-            #nav-buttons {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            .section-btn { flex: 1 1 8.5rem; max-width: 11rem; }
-        }
+/* عناصر نصية ضخمة للعرض من بعيد */
+.kicker{display:inline-flex;align-self:flex-start;align-items:center;gap:.8cqw;background:var(--coral);color:#fff;
+  font-weight:900;font-size:1.9cqw;padding:.7cqh 2cqw;border-radius:99px;transform:rotate(-1.2deg);margin-bottom:2.4cqh}
+.kicker.sky{background:var(--sky)} .kicker.navy{background:var(--navy)} .kicker.sun{background:var(--sun);color:var(--navy)}
+h1{font-size:8.5cqw;font-weight:900;line-height:1.15;color:var(--navy)}
+h2{font-size:5.2cqw;font-weight:900;line-height:1.25;color:var(--navy);margin-bottom:2.6cqh}
+h2 .hl{color:var(--coral-dark)}
+.lead{font-size:3cqw;font-weight:700;line-height:1.7;color:var(--muted)}
+.big{font-size:3.4cqw;font-weight:800;line-height:1.75;color:var(--ink)}
+.verse{font-family:'Amiri',serif;font-weight:700;color:var(--navy);line-height:1.9}
+.teacher{font-size:2.3cqw;font-weight:900;color:var(--coral-dark)}
+.hl-sun{background:linear-gradient(transparent 62%,#ffe08a 62%);padding:0 .4cqw}
 
-        /* ===== شريط التقدم ===== */
-        .lesson-progress {
-            height: 1rem;
-            margin-bottom: clamp(1rem, 3vw, 1.75rem);
-            border: 1px solid #a7d7c5;
-            border-radius: 999px;
-            overflow: hidden;
-            background: rgba(255, 255, 255, 0.88);
-        }
-        #progress-bar {
-            background: linear-gradient(90deg, var(--gold-light), #34d399, var(--teal-bright));
-        }
+/* بطاقات */
+.card{background:#fff;border-radius:2.2cqw;padding:3.2cqh 3cqw;box-shadow:0 1.2cqh 3cqh rgba(7,59,90,.13);
+  border-top:1cqh solid var(--sky)}
+.card.coral{border-top-color:var(--coral)} .card.sun{border-top-color:var(--sun)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2cqw}
+.tilt-l{transform:rotate(-1.4deg)} .tilt-r{transform:rotate(1.4deg)}
+.num-badge{display:inline-flex;align-items:center;justify-content:center;width:5.4cqw;height:5.4cqw;min-width:5.4cqw;
+  border-radius:50%;background:var(--sun);color:var(--navy);font-weight:900;font-size:2.6cqw;box-shadow:0 .8cqh 0 rgba(7,59,90,.18)}
+.goal{display:flex;align-items:center;gap:2cqw;background:#fff;border-radius:1.8cqw;padding:2.4cqh 2.6cqw;
+  font-size:2.9cqw;font-weight:800;box-shadow:0 1cqh 2.4cqh rgba(7,59,90,.10)}
+.goal .num-badge{width:4.6cqw;height:4.6cqw;min-width:4.6cqw;font-size:2.2cqw}
+.chip{display:inline-block;background:var(--sky-soft);color:var(--navy);font-weight:900;font-size:2.7cqw;
+  padding:1cqh 2.4cqw;border-radius:99px;margin:.6cqh .4cqw}
+.chip.coral{background:#ffe3df;color:var(--coral-dark)}
+table{width:100%;border-collapse:separate;border-spacing:0 1.2cqh;font-size:3cqw;font-weight:800}
+th{background:var(--navy);color:#fff;padding:1.8cqh 2.4cqw;text-align:right}
+th:first-child{border-radius:0 1.6cqw 1.6cqw 0} th:last-child{border-radius:1.6cqw 0 0 1.6cqw}
+td{background:#fff;padding:2cqh 2.4cqw;box-shadow:0 .6cqh 1.6cqh rgba(7,59,90,.08)}
+td:first-child{border-radius:0 1.6cqw 1.6cqw 0;border-inline-start:1cqw solid var(--coral)}
+td:last-child{border-radius:1.6cqw 0 0 1.6cqw}
+.arrow-cell{color:var(--coral-dark);font-weight:900;text-align:center}
 
-        /* ===== محتوى الأقسام ===== */
-        #content { min-width: 0; }
-        #content h2 {
-            font-size: clamp(1.55rem, 4vw, 2.2rem);
-            line-height: 1.55;
-            text-wrap: balance;
-        }
-        #content h3 {
-            font-size: clamp(1.15rem, 2.8vw, 1.45rem);
-            line-height: 1.7;
-        }
-        #content p,
-        #content li { line-height: 1.95; }
-        #content button {
-            min-height: 3.25rem;
-            cursor: pointer;
-            touch-action: manipulation;
-        }
-        button:focus-visible,
-        a:focus-visible {
-            outline: 3px solid var(--gold);
-            outline-offset: 3px;
-        }
-        .animate-fadeIn { animation: fadeIn 0.5s ease-out; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
-        .heartbeat { animation: heartbeat 1.5s ease-in-out infinite; }
-        .card-hover,
-        .advice-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-        @media (hover: hover) and (pointer: fine) {
-            .card-hover:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 15px 30px rgba(5, 46, 43, 0.16);
-            }
-            .advice-card:hover { transform: translateY(-4px) scale(1.01); }
-        }
-        @media (hover: none) {
-            .card-hover:hover,
-            .advice-card:hover { transform: none; }
-        }
+/* أبيات القصيدة */
+.verse-card{display:flex;align-items:center;gap:2.6cqw;background:#fff;border-radius:2.2cqw;
+  padding:2.7cqh 3.4cqw;box-shadow:0 1.2cqh 3cqh rgba(7,59,90,.13);margin-bottom:2.4cqh}
+.verse-card .verse{font-size:3.65cqw;flex:1;text-align:center}
+.verse-card .verse span{display:block}
+.note-bar{align-self:center;background:var(--sun);color:var(--navy);font-weight:900;font-size:2.7cqw;
+  padding:1.6cqh 3.4cqw;border-radius:99px;transform:rotate(-.8deg);box-shadow:0 .8cqh 0 rgba(7,59,90,.2)}
+.explain-box{background:var(--sky-soft);border-radius:2cqw;padding:3cqh 3.4cqw;font-size:3.2cqw;font-weight:800;line-height:1.8}
+.explain-box b{color:var(--coral-dark)}
+.advice-card{background:#fff;border-radius:2.2cqw;padding:3.4cqh 2.4cqw;text-align:center;
+  box-shadow:0 1.2cqh 3cqh rgba(7,59,90,.13);border-bottom:1.1cqh solid var(--coral)}
+.advice-card:nth-child(2){border-bottom-color:var(--sky)} .advice-card:nth-child(3){border-bottom-color:var(--sun)}
+.advice-card .ic{font-size:5.5cqw;line-height:1.2}
+.advice-card h3{font-size:3.1cqw;font-weight:900;color:var(--navy);margin:1cqh 0}
+.advice-card p{font-size:2.35cqw;font-weight:700;color:var(--muted);line-height:1.65}
+.advice-card .vref{display:inline-block;margin-top:1.6cqh;background:var(--sky-soft);color:var(--navy);
+  font-weight:900;font-size:2cqw;padding:.5cqh 1.8cqw;border-radius:99px}
 
-        /* ===== الأبيات: خط شعري وارتفاع سطر يحفظ التشكيل ===== */
-        .verse-box {
-            background: linear-gradient(135deg, var(--cream) 0%, #dcfce7 100%);
-            border-right: 5px solid var(--gold);
-            box-shadow: 0 6px 18px rgba(5, 46, 43, 0.08);
-        }
-        .verse-grid {
-            display: grid;
-            gap: 0.35rem 1.5rem;
-        }
-        @media (min-width: 1024px) {
-            .verse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-        .verse-box p,
-        .verse-line {
-            font-family: 'Amiri', 'Tajawal', serif;
-            font-weight: 700;
-            color: #123c35;
-            text-align: center;
-            text-wrap: balance;
-            overflow-wrap: anywhere;
-        }
-        .verse-box p {
-            font-size: clamp(1.3rem, 3.4vw, 1.75rem);
-            line-height: 2.15;
-        }
-        .verse-line {
-            font-size: clamp(1.15rem, 3vw, 1.45rem);
-            line-height: 2.1;
-        }
+/* الاختبار */
+.q-text{font-size:4.4cqw;font-weight:900;color:var(--navy);line-height:1.6;text-align:center;margin-bottom:4cqh}
+.opt{display:block;width:100%;text-align:right;background:#fff;border:.45cqw solid var(--sky-soft);border-radius:1.8cqw;
+  padding:2.8cqh 3cqw;font-size:3.1cqw;font-weight:900;color:var(--ink);margin-bottom:2.2cqh;
+  box-shadow:0 .8cqh 2cqh rgba(7,59,90,.10);transition:transform .15s,border-color .15s,background .15s}
+.opt:not(:disabled):hover,.opt:not(:disabled):active{border-color:var(--sky);transform:scale(1.015)}
+.opt.correct{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.dim{opacity:.45}
+.opt .letter{display:inline-flex;align-items:center;justify-content:center;width:4.2cqw;height:4.2cqw;border-radius:50%;
+  background:var(--sun);color:var(--navy);font-size:2.2cqw;margin-inline-end:1.6cqw;vertical-align:middle}
+.feedback{border-radius:1.8cqw;padding:2.6cqh 3cqw;font-size:2.8cqw;font-weight:800;line-height:1.7;margin-top:1cqh}
+.feedback.ok{background:#dcf7ec;color:#065f46} .feedback.no{background:#ffe3df;color:#8c2118}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:1cqw;background:var(--coral);color:#fff;
+  font-weight:900;font-size:2.9cqw;padding:2.2cqh 4.4cqw;border-radius:99px;box-shadow:0 .9cqh 0 var(--coral-dark);
+  transition:transform .15s}
+.btn:active{transform:translateY(.5cqh);box-shadow:0 .3cqh 0 var(--coral-dark)}
+.btn.sky{background:var(--sky);box-shadow:0 .9cqh 0 #0284c7}
+.btn.sun{background:var(--sun);color:var(--navy);box-shadow:0 .9cqh 0 #d9a51f}
+.score-big{font-size:11cqw;font-weight:900;color:var(--coral-dark);line-height:1.1}
+.memorize-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqh 2.4cqw}
+.memorize-grid .verse{background:#fff;border-radius:1.4cqw;padding:1.5cqh 1.6cqw;font-size:2.15cqw;
+  text-align:center;box-shadow:0 .6cqh 1.6cqh rgba(7,59,90,.10);line-height:1.75}
+.tips{list-style:none}
+.tips li{display:flex;gap:1.8cqw;align-items:center;font-size:3.1cqw;font-weight:800;padding:1.7cqh 0;border-bottom:.35cqh dashed #c7e6f7}
+.tips li:last-child{border-bottom:none}
+.tips .tick{color:#fff;background:var(--good);border-radius:50%;width:4.4cqw;height:4.4cqw;min-width:4.4cqw;
+  display:inline-flex;align-items:center;justify-content:center;font-size:2.4cqw;font-weight:900}
+.sum-card{background:#fff;border-radius:2cqw;padding:2.4cqh 2.2cqw;text-align:center;box-shadow:0 1.2cqh 3cqh rgba(7,59,90,.13)}
+.sum-card .ic{font-size:4cqw} .sum-card h3{font-size:2.7cqw;font-weight:900;color:var(--navy);margin:.8cqh 0}
+.sum-card p{font-size:1.95cqw;font-weight:700;color:var(--muted);line-height:1.6}
 
-        /* ===== الجدول وأزرار التنقل بين الأقسام ===== */
-        #content .overflow-x-auto {
-            border: 1px solid #bbf7d0;
-            border-radius: 1rem;
-            -webkit-overflow-scrolling: touch;
-        }
-        .lesson-table {
-            width: 100%;
-            font-size: clamp(0.98rem, 2.4vw, 1.08rem);
-        }
-        .lesson-table th,
-        .lesson-table td {
-            padding: 0.85rem 1rem;
-            line-height: 1.8;
-        }
-        .lesson-table th { color: var(--deep); }
-        .lesson-nav-actions { gap: 0.75rem; }
-        @media (max-width: 560px) {
-            .lesson-nav-actions { flex-direction: column-reverse; }
-            .lesson-nav-actions button { width: 100%; }
-        }
+/* شريط التحكم والتقدم */
+#progress-track{position:absolute;top:0;right:0;left:0;height:1.1cqh;background:rgba(7,59,90,.12);z-index:20}
+#progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--coral));transition:width .45s ease}
+#controls{position:absolute;bottom:2.6cqh;right:3cqw;left:3cqw;z-index:20;display:flex;align-items:center;gap:1.4cqw}
+.ctl-btn{display:inline-flex;align-items:center;justify-content:center;gap:.7cqw;background:var(--navy);color:#fff;
+  font-weight:900;font-size:1.8cqw;padding:1.5cqh 2.4cqw;white-space:nowrap;line-height:1.5;border-radius:99px;box-shadow:0 .7cqh 1.8cqh rgba(7,59,90,.35);
+  min-height:6.4cqh;transition:transform .15s,opacity .15s}
+.ctl-btn:active{transform:scale(.96)}
+.ctl-btn.primary{background:var(--coral)}
+.ctl-btn:disabled{opacity:.35;cursor:default}
+#slide-counter{background:#fff;color:var(--navy);font-weight:900;font-size:1.8cqw;white-space:nowrap;line-height:1.5;padding:1.4cqh 2.4cqw;
+  border-radius:99px;box-shadow:0 .7cqh 1.8cqh rgba(7,59,90,.2);direction:ltr}
+#section-label{font-size:2cqw;font-weight:900;color:var(--muted)}
+.spacer{flex:1}
+#brand{position:absolute;top:3cqh;inset-inline-end:3.4cqw;z-index:15;font-size:2cqw;font-weight:900;color:var(--navy);
+  background:rgba(255,255,255,.85);padding:.8cqh 2cqw;line-height:1.7;white-space:nowrap;border-radius:99px;box-shadow:0 .6cqh 1.6cqh rgba(7,59,90,.15)}
+#brand b{color:var(--coral-dark)}
 
-        /* ===== التذييل ===== */
-        .lesson-footer {
-            margin-top: clamp(1.5rem, 4vw, 2.5rem);
-            padding-top: 1rem;
-            border-top: 1px solid rgba(201, 162, 39, 0.45);
-            color: #47635c;
-            font-weight: 700;
-        }
-        .lesson-footer::before {
-            content: "ض";
-            display: block;
-            margin-bottom: 0.15rem;
-            font-family: 'Amiri', serif;
-            font-size: 1.7rem;
-            line-height: 1.2;
-            color: var(--gold);
-        }
+/* قائمة الأقسام */
+#menu{position:absolute;inset:0;z-index:30;background:rgba(4,38,60,.94);display:none;flex-direction:column;
+  padding:6cqh 7cqw;color:#fff}
+#menu.open{display:flex}
+#menu h2{color:#fff}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2cqh 2.4cqw;flex:1;align-content:center}
+.menu-item{display:flex;align-items:center;gap:2cqw;background:rgba(255,255,255,.1);border:.35cqw solid rgba(255,255,255,.25);
+  border-radius:1.8cqw;padding:2.6cqh 3cqw;font-size:3cqw;font-weight:900;color:#fff;text-align:right;transition:background .15s}
+.menu-item:hover,.menu-item:active{background:var(--coral)}
+.menu-item .done{margin-inline-start:auto;color:var(--sun);font-size:2.6cqw}
 
-        /* ===== الجوال: مسافات وخطوط أخف دون ازدحام ===== */
-        @media (max-width: 640px) {
-            #app { padding: 0.65rem 0.65rem 1.5rem; }
-            .lesson-header { border-radius: 1.25rem; }
-            #content .p-8 { padding: 1.15rem; }
-            #content .p-6 { padding: 1.05rem; }
-            #content .p-5 { padding: 1rem; }
-            #content .text-6xl { font-size: 3.25rem; }
-            #content .text-3xl { font-size: 1.7rem; }
-            #content .text-2xl { font-size: 1.45rem; }
-            #content .text-xl { font-size: 1.2rem; }
-            #content .text-lg { font-size: 1.05rem; }
-        }
-
-        /* ===== تقليل الحركة والطباعة ===== */
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-        @media print {
-            body { background: #fff; }
-            #app { padding: 0; }
-            .lesson-shell { width: 100%; }
-            #nav-buttons,
-            .lesson-progress,
-            #content button { display: none !important; }
-            .lesson-header { box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-            .verse-box,
-            .advice-card { break-inside: avoid; }
-        }
-    </style>
+/* الهاتف عموديًا: ملء الشاشة مع تمرير داخلي عند الحاجة */
+@media (orientation:portrait){
+  #stage{width:100vw;height:100dvh}
+  .slide{padding:8cqh 6cqw 13cqh;overflow-y:auto}
+  .slide-body{justify-content:flex-start;padding-top:2cqh}
+  h1{font-size:13cqw} h2{font-size:8.5cqw} .lead,.big{font-size:5.2cqw}
+  .kicker{font-size:4cqw;padding:1cqh 4cqw}
+  .grid2,.grid3,.menu-grid,.memorize-grid{grid-template-columns:1fr}
+  .verse-card .verse{font-size:6.4cqw}
+  .verse-card{flex-direction:column;gap:1.4cqh}
+  .num-badge{width:11cqw;height:11cqw;min-width:11cqw;font-size:5.5cqw}
+  .goal{font-size:5cqw} .goal .num-badge{width:9cqw;height:9cqw;min-width:9cqw;font-size:4.5cqw}
+  .card,.explain-box{font-size:5.2cqw}
+  .advice-card h3{font-size:6cqw}.advice-card p{font-size:4.6cqw}.advice-card .ic{font-size:11cqw}
+  .advice-card .vref{font-size:4cqw}
+  .q-text{font-size:7cqw}.opt{font-size:5.6cqw;padding:2.4cqh 5cqw}
+  .opt .letter{width:8.5cqw;height:8.5cqw;font-size:4.5cqw}
+  .feedback{font-size:5cqw}.btn{font-size:5.4cqw;padding:2.2cqh 8cqw}
+  .chip{font-size:5.2cqw} table{font-size:5cqw}
+  .memorize-grid .verse{font-size:4.9cqw}
+  .tips li{font-size:5.4cqw}.tips .tick{width:8.5cqw;height:8.5cqw;min-width:8.5cqw;font-size:4.6cqw}
+  .sum-card h3{font-size:5.6cqw}.sum-card p{font-size:4.4cqw}.sum-card .ic{font-size:9cqw}
+  .teacher{font-size:4.8cqw}.note-bar{font-size:5cqw;text-align:center}
+  .score-big{font-size:22cqw}
+  #brand{font-size:3.8cqw;top:2.2cqh}
+  .ctl-btn{font-size:3.5cqw;padding:1.4cqh 3cqw;min-height:6.4cqh}
+  #controls{gap:2cqw;right:2cqw;left:2cqw}
+  #slide-counter{padding:1.2cqh 2.6cqw}
+  #slide-counter{font-size:3.5cqw}
+  #section-label{display:none}
+  .lbl-fs{display:none}
+  .menu-item{font-size:5.6cqw}
+  .blob-sky{width:70cqw;height:70cqw;top:-35cqw}
+}
+@media (prefers-reduced-motion:reduce){.slide,#progress-bar{transition:none}}
+</style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50">
-    <div id="app" class="p-4 md:p-8">
-        <div class="lesson-shell">
-            <!-- Header -->
-            <div class="lesson-header">
-                <h1 class="text-3xl md:text-4xl font-bold text-white text-center mb-2">
-                    <span class="text-4xl">🩺</span> نصائح طبيب
-                </h1>
-                <p class="text-green-100 text-center text-lg mb-2">للشاعر: أحمد الفارسي (طبيب وشاعر عُماني)</p>
-                <p class="text-green-200 text-center text-sm">الصف الخامس - الفصل الدراسي الثاني - المحور الخامس: رياضتي وصحتي</p>
-                
-                <!-- Navigation -->
-                <div id="nav-buttons" class="flex flex-wrap justify-center gap-2 mt-6"></div>
-            </div>
+<body>
+<div id="stage-wrap">
+  <div id="stage">
+    <div id="progress-track"><div id="progress-bar"></div></div>
+    <div id="brand">إعداد: <b>الأستاذ خليل البلوشي</b></div>
+    <main id="slides" aria-live="polite"></main>
 
-            <!-- Progress Bar -->
-            <div class="lesson-progress bg-white rounded-full shadow-inner overflow-hidden">
-                <div id="progress-bar" class="h-full bg-gradient-to-r from-green-400 to-emerald-500 transition-all duration-500 rounded-full" style="width: 0%"></div>
-            </div>
+    <nav id="controls" aria-label="التنقل بين الشرائح">
+      <button class="ctl-btn primary" id="btn-next" onclick="nextSlide()">التالي ◀</button>
+      <button class="ctl-btn" id="btn-prev" onclick="prevSlide()">▶ السابق</button>
+      <span id="section-label"></span>
+      <span class="spacer"></span>
+      <span id="slide-counter"></span>
+      <button class="ctl-btn" onclick="toggleMenu()" aria-label="قائمة أقسام الدرس">☰ الأقسام</button>
+      <button class="ctl-btn" onclick="toggleFullscreen()" aria-label="ملء الشاشة">⛶ <span class="lbl-fs">ملء الشاشة</span></button>
+    </nav>
 
-            <!-- Main Content -->
-            <div id="content" class="animate-fadeIn"></div>
-
-            <!-- Footer -->
-            <div class="lesson-footer text-center text-sm pb-4">
-               من إعداد : الأستاذ خليل البلوشي
-            </div>
-        </div>
+    <div id="menu" role="dialog" aria-label="أقسام الدرس">
+      <h2>أقسام الدرس</h2>
+      <div class="menu-grid" id="menu-grid"></div>
+      <button class="btn sun" style="align-self:center" onclick="toggleMenu()">إغلاق القائمة</button>
     </div>
+  </div>
+</div>
 
-    <script>
-        // Application State
-        let state = {
-            currentSection: 0,
-            score: 0,
-            completedSections: [],
-            currentQuizIndex: 0,
-            selectedAnswer: null,
-            showResult: false,
-            isCorrect: null,
-            showCelebration: false,
-            currentVerse: 0
-        };
+<script>
+// ===== بيانات الدرس (كما هي دون تغيير) =====
+const sections = [
+    { id: 0, title: 'المقدمة', icon: '📚' },
+    { id: 1, title: 'القصيدة', icon: '📜' },
+    { id: 2, title: 'شرح الأبيات', icon: '📖' },
+    { id: 3, title: 'النصائح الطبية', icon: '💊' },
+    { id: 4, title: 'التحليل الأدبي', icon: '🔍' },
+    { id: 5, title: 'الاختبار', icon: '✅' },
+    { id: 6, title: 'الحفظ', icon: '🏆' },
+    { id: 7, title: 'ملخص المذاكرة والامتحان', icon: '🗂️' },
+];
 
-        // Data
-        const sections = [
-            { id: 0, title: 'المقدمة', icon: '📚' },
-            { id: 1, title: 'القصيدة', icon: '📜' },
-            { id: 2, title: 'شرح الأبيات', icon: '📖' },
-            { id: 3, title: 'النصائح الطبية', icon: '💊' },
-            { id: 4, title: 'التحليل الأدبي', icon: '🔍' },
-            { id: 5, title: 'الاختبار', icon: '✅' },
-            { id: 6, title: 'الحفظ', icon: '🏆' },
-            { id: 7, title: 'ملخص المذاكرة والامتحان', icon: '🗂️' },
-        ];
+const verses = [
+    { num: 1, first: 'إذا ما شِئْتَ أنْ تَحْيَا سَليماً', second: 'وتُمْضِيَ دَرْبَ عُمْرِكَ مُسْتَقيما' },
+    { num: 2, first: 'فَخُذْ بَعْضَ النَّصائِحِ مِنْ طَبيبٍ', second: 'بِتَطْبيبِ الوَرَى أَضْحَى فَهيما' },
+    { num: 3, first: 'إذا ما كُنْتَ ذا جِسْمٍ سَليمٍ', second: 'سَتُؤْتَى هَكَذا عَقْلاً سَليما' },
+    { num: 4, first: 'فَراقِبْ صِحَّةَ البَدَنِ المُعافَى', second: 'وَلا تَتْرُكْهُ مُعْتَلاًّ سَقيما' },
+    { num: 5, first: 'مُمَارَسَةُ الرِّياضَةِ كُلَّ يَوْمٍ', second: 'تُعَدُّ أُخَيَّ إنْجازاً عَظيما' },
+    { num: 6, first: 'وَوَزْنُكَ لَيْسَ يُفْرِطُ في ازْدِيادٍ', second: 'وَأَبْقِ الجِسْمَ مَمْشوقاً وَسيما' },
+    { num: 7, first: 'طَعامُكَ والشَّرابُ هُما غِذاءٌ', second: 'فَكُنْ عِنْدَ اخْتِيارِهِما عَليما' },
+    { num: 8, first: 'وَزُرْ مَعَ كُلِّ عارِضَةٍ طَبيباً', second: 'لَدَيْهِ سَتَأْخُذُ النُّصْحَ الحَكيما' },
+    { num: 9, first: 'أَخِي نَمْ باكِراً (تَهْنَأْ) قَريراً', second: 'فَكَمْ قَدْ طَبَّبَ النَّوْمُ الجُسوما' },
+    { num: 10, first: 'رُزِقْتَ أُخَيَّ عافِيَةً وَخَيْراً', second: 'وَعِشْتَ بِصِحَّةٍ عَيْشاً نَعيما' },
+];
 
-        // أبيات القصيدة
-        const verses = [
-            { num: 1, first: 'إذا ما شِئْتَ أنْ تَحْيَا سَليماً', second: 'وتُمْضِيَ دَرْبَ عُمْرِكَ مُسْتَقيما' },
-            { num: 2, first: 'فَخُذْ بَعْضَ النَّصائِحِ مِنْ طَبيبٍ', second: 'بِتَطْبيبِ الوَرَى أَضْحَى فَهيما' },
-            { num: 3, first: 'إذا ما كُنْتَ ذا جِسْمٍ سَليمٍ', second: 'سَتُؤْتَى هَكَذا عَقْلاً سَليما' },
-            { num: 4, first: 'فَراقِبْ صِحَّةَ البَدَنِ المُعافَى', second: 'وَلا تَتْرُكْهُ مُعْتَلاًّ سَقيما' },
-            { num: 5, first: 'مُمَارَسَةُ الرِّياضَةِ كُلَّ يَوْمٍ', second: 'تُعَدُّ أُخَيَّ إنْجازاً عَظيما' },
-            { num: 6, first: 'وَوَزْنُكَ لَيْسَ يُفْرِطُ في ازْدِيادٍ', second: 'وَأَبْقِ الجِسْمَ مَمْشوقاً وَسيما' },
-            { num: 7, first: 'طَعامُكَ والشَّرابُ هُما غِذاءٌ', second: 'فَكُنْ عِنْدَ اخْتِيارِهِما عَليما' },
-            { num: 8, first: 'وَزُرْ مَعَ كُلِّ عارِضَةٍ طَبيباً', second: 'لَدَيْهِ سَتَأْخُذُ النُّصْحَ الحَكيما' },
-            { num: 9, first: 'أَخِي نَمْ باكِراً (تَهْنَأْ) قَريراً', second: 'فَكَمْ قَدْ طَبَّبَ النَّوْمُ الجُسوما' },
-            { num: 10, first: 'رُزِقْتَ أُخَيَّ عافِيَةً وَخَيْراً', second: 'وَعِشْتَ بِصِحَّةٍ عَيْشاً نَعيما' },
-        ];
+const verseExplanations = [
+    { num: 1, explanation: 'إذا أردت أن تعيش حياة صحية سليمة، وتسير في طريق حياتك باستقامة وصحة.' },
+    { num: 2, explanation: 'فاستمع إلى نصائح الطبيب الذي أصبح خبيراً وحكيماً في علاج الناس.' },
+    { num: 3, explanation: 'إذا كان جسمك سليماً معافى، فستُمنح عقلاً سليماً أيضاً (العقل السليم في الجسم السليم).' },
+    { num: 4, explanation: 'حافظ على صحة جسمك المعافى، ولا تهمله حتى يصبح مريضاً سقيماً.' },
+    { num: 5, explanation: 'ممارسة الرياضة يومياً تُعدّ إنجازاً عظيماً للحفاظ على الصحة.' },
+    { num: 6, explanation: 'حافظ على وزنك معتدلاً دون زيادة مفرطة، وأبقِ جسمك رشيقاً جميلاً.' },
+    { num: 7, explanation: 'الطعام والشراب هما غذاء الجسم، فكن حكيماً عند اختيارهما.' },
+    { num: 8, explanation: 'زُر الطبيب عند كل مرض أو عارض صحي، لتأخذ منه النصيحة الحكيمة.' },
+    { num: 9, explanation: 'نَم مبكراً لتستيقظ مرتاحاً سعيداً، فالنوم الكافي يشفي الأجسام من التعب.' },
+    { num: 10, explanation: 'دعاء بأن يرزقك الله العافية والخير، وأن تعيش حياة صحية سعيدة.' },
+];
 
-        // شرح الأبيات
-        const verseExplanations = [
-            { num: 1, explanation: 'إذا أردت أن تعيش حياة صحية سليمة، وتسير في طريق حياتك باستقامة وصحة.' },
-            { num: 2, explanation: 'فاستمع إلى نصائح الطبيب الذي أصبح خبيراً وحكيماً في علاج الناس.' },
-            { num: 3, explanation: 'إذا كان جسمك سليماً معافى، فستُمنح عقلاً سليماً أيضاً (العقل السليم في الجسم السليم).' },
-            { num: 4, explanation: 'حافظ على صحة جسمك المعافى، ولا تهمله حتى يصبح مريضاً سقيماً.' },
-            { num: 5, explanation: 'ممارسة الرياضة يومياً تُعدّ إنجازاً عظيماً للحفاظ على الصحة.' },
-            { num: 6, explanation: 'حافظ على وزنك معتدلاً دون زيادة مفرطة، وأبقِ جسمك رشيقاً جميلاً.' },
-            { num: 7, explanation: 'الطعام والشراب هما غذاء الجسم، فكن حكيماً عند اختيارهما.' },
-            { num: 8, explanation: 'زُر الطبيب عند كل مرض أو عارض صحي، لتأخذ منه النصيحة الحكيمة.' },
-            { num: 9, explanation: 'نَم مبكراً لتستيقظ مرتاحاً سعيداً، فالنوم الكافي يشفي الأجسام من التعب.' },
-            { num: 10, explanation: 'دعاء بأن يرزقك الله العافية والخير، وأن تعيش حياة صحية سعيدة.' },
-        ];
+const healthAdvices = [
+    { icon: '🏃', title: 'ممارسة الرياضة', description: 'ممارسة الرياضة يومياً للحفاظ على صحة الجسم', verse: 5 },
+    { icon: '⚖️', title: 'الحفاظ على الوزن', description: 'عدم الإفراط في الطعام للحفاظ على وزن معتدل', verse: 6 },
+    { icon: '🥗', title: 'الغذاء الصحي', description: 'اختيار الطعام والشراب الصحي بحكمة', verse: 7 },
+    { icon: '👨‍⚕️', title: 'زيارة الطبيب', description: 'زيارة الطبيب عند الشعور بأي مرض', verse: 8 },
+    { icon: '😴', title: 'النوم المبكر', description: 'النوم باكراً للحصول على راحة كافية', verse: 9 },
+    { icon: '💪', title: 'مراقبة الصحة', description: 'الاهتمام بصحة الجسم وعدم إهمالها', verse: 4 },
+];
 
-        // النصائح الطبية المستخرجة
-        const healthAdvices = [
-            { icon: '🏃', title: 'ممارسة الرياضة', description: 'ممارسة الرياضة يومياً للحفاظ على صحة الجسم', verse: 5 },
-            { icon: '⚖️', title: 'الحفاظ على الوزن', description: 'عدم الإفراط في الطعام للحفاظ على وزن معتدل', verse: 6 },
-            { icon: '🥗', title: 'الغذاء الصحي', description: 'اختيار الطعام والشراب الصحي بحكمة', verse: 7 },
-            { icon: '👨‍⚕️', title: 'زيارة الطبيب', description: 'زيارة الطبيب عند الشعور بأي مرض', verse: 8 },
-            { icon: '😴', title: 'النوم المبكر', description: 'النوم باكراً للحصول على راحة كافية', verse: 9 },
-            { icon: '💪', title: 'مراقبة الصحة', description: 'الاهتمام بصحة الجسم وعدم إهمالها', verse: 4 },
-        ];
+const quizQuestions = [
+    { question: 'من هو شاعر قصيدة "نصائح طبيب"؟', options: ['أحمد شوقي', 'أحمد الفارسي', 'محمود درويش'], correct: 1, explanation: 'الشاعر هو أحمد الفارسي، وهو طبيب وشاعر عُماني' },
+    { question: 'ما المعنى المقصود من "العقل السليم في الجسم السليم"؟', options: ['العقل أهم من الجسم', 'صحة الجسم تؤثر على صحة العقل', 'الجسم أهم من العقل'], correct: 1, explanation: 'البيت الثالث يؤكد أن سلامة الجسم تؤدي إلى سلامة العقل' },
+    { question: 'ما النصيحة التي قدمها الشاعر بخصوص الرياضة؟', options: ['ممارستها أسبوعياً', 'ممارستها يومياً', 'ممارستها شهرياً'], correct: 1, explanation: 'في البيت الخامس: "مُمارَسَةُ الرِّياضَةِ كُلَّ يَوْمٍ"' },
+    { question: 'ماذا يجب أن نفعل عند الشعور بالمرض حسب القصيدة؟', options: ['ننتظر حتى نشفى', 'نزور الطبيب', 'نأخذ الدواء بأنفسنا'], correct: 1, explanation: 'في البيت الثامن: "وَزُرْ مَعَ كُلِّ عارِضَةٍ طَبيباً"' },
+    { question: 'ما فائدة النوم المبكر حسب القصيدة؟', options: ['يزيد الوزن', 'يُطبِّب الجسوم ويشفيها', 'يُضعف الجسم'], correct: 1, explanation: 'في البيت التاسع: "فَكَمْ قَدْ طَبَّبَ النَّوْمُ الجُسوما"' },
+    { question: 'ما المقصود بـ "فَكُنْ عِنْدَ اخْتِيارِهِما عَليما"؟', options: ['كن طبيباً', 'كن حكيماً في اختيار الطعام والشراب', 'تناول أي طعام'], correct: 1, explanation: 'الشاعر ينصح باختيار الطعام والشراب الصحي بحكمة ومعرفة' },
+    { question: 'ما الأسلوب الذي استخدمه الشاعر كثيراً في القصيدة؟', options: ['أسلوب الاستفهام', 'أسلوب الأمر والنهي', 'أسلوب التعجب'], correct: 1, explanation: 'استخدم الشاعر أسلوب الأمر (خُذ، راقِب، زُر، نَم) والنهي (لا تتركه) لتقديم النصائح' },
+    { question: 'ما البيت الذي يتوافق مع المقولة "المَعِدَةُ بَيْتُ الدَّاءِ"؟', options: ['البيت الخامس', 'البيت السابع', 'البيت التاسع'], correct: 1, explanation: 'البيت السابع يتحدث عن الطعام والشراب وأهمية اختيارهما بحكمة' }
+];
 
-        const quizQuestions = [
-            {
-                question: 'من هو شاعر قصيدة "نصائح طبيب"؟',
-                options: ['أحمد شوقي', 'أحمد الفارسي', 'محمود درويش'],
-                correct: 1,
-                explanation: 'الشاعر هو أحمد الفارسي، وهو طبيب وشاعر عُماني'
-            },
-            {
-                question: 'ما المعنى المقصود من "العقل السليم في الجسم السليم"؟',
-                options: ['العقل أهم من الجسم', 'صحة الجسم تؤثر على صحة العقل', 'الجسم أهم من العقل'],
-                correct: 1,
-                explanation: 'البيت الثالث يؤكد أن سلامة الجسم تؤدي إلى سلامة العقل'
-            },
-            {
-                question: 'ما النصيحة التي قدمها الشاعر بخصوص الرياضة؟',
-                options: ['ممارستها أسبوعياً', 'ممارستها يومياً', 'ممارستها شهرياً'],
-                correct: 1,
-                explanation: 'في البيت الخامس: "مُمارَسَةُ الرِّياضَةِ كُلَّ يَوْمٍ"'
-            },
-            {
-                question: 'ماذا يجب أن نفعل عند الشعور بالمرض حسب القصيدة؟',
-                options: ['ننتظر حتى نشفى', 'نزور الطبيب', 'نأخذ الدواء بأنفسنا'],
-                correct: 1,
-                explanation: 'في البيت الثامن: "وَزُرْ مَعَ كُلِّ عارِضَةٍ طَبيباً"'
-            },
-            {
-                question: 'ما فائدة النوم المبكر حسب القصيدة؟',
-                options: ['يزيد الوزن', 'يُطبِّب الجسوم ويشفيها', 'يُضعف الجسم'],
-                correct: 1,
-                explanation: 'في البيت التاسع: "فَكَمْ قَدْ طَبَّبَ النَّوْمُ الجُسوما"'
-            },
-            {
-                question: 'ما المقصود بـ "فَكُنْ عِنْدَ اخْتِيارِهِما عَليما"؟',
-                options: ['كن طبيباً', 'كن حكيماً في اختيار الطعام والشراب', 'تناول أي طعام'],
-                correct: 1,
-                explanation: 'الشاعر ينصح باختيار الطعام والشراب الصحي بحكمة ومعرفة'
-            },
-            {
-                question: 'ما الأسلوب الذي استخدمه الشاعر كثيراً في القصيدة؟',
-                options: ['أسلوب الاستفهام', 'أسلوب الأمر والنهي', 'أسلوب التعجب'],
-                correct: 1,
-                explanation: 'استخدم الشاعر أسلوب الأمر (خُذ، راقِب، زُر، نَم) والنهي (لا تتركه) لتقديم النصائح'
-            },
-            {
-                question: 'ما البيت الذي يتوافق مع المقولة "المَعِدَةُ بَيْتُ الدَّاءِ"؟',
-                options: ['البيت الخامس', 'البيت السابع', 'البيت التاسع'],
-                correct: 1,
-                explanation: 'البيت السابع يتحدث عن الطعام والشراب وأهمية اختيارهما بحكمة'
-            }
-        ];
+// ===== حالة العرض والاختبار =====
+let state = {
+    slide: 0, score: 0, completedSections: [], currentQuizIndex: 0,
+    selectedAnswer: null, showResult: false, isCorrect: null, showCelebration: false
+};
 
-        // Render Functions
-        function renderNav() {
-            const nav = document.getElementById('nav-buttons');
-            nav.innerHTML = sections.map(section => `
-                <button onclick="goToSection(${section.id})" 
-                    class="section-btn px-3 py-2 rounded-full text-sm font-bold transition-all ${
-                        state.currentSection === section.id ? 'active' : 
-                        state.completedSections.includes(section.id) ? 'completed' : 'bg-white/20 text-white hover:bg-white/30'
-                    }">
-                    ${section.icon} ${section.title}
-                </button>
-            `).join('');
-        }
+const decor = `
+  <div class="blob blob-sky"></div><div class="blob blob-sun"></div>
+  <div class="ring" style="width:9cqw;height:9cqw;top:6cqh;inset-inline-end:4cqw"></div>
+  <div class="dots" style="bottom:13cqh;inset-inline-start:3cqw"></div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,55 C240,95 480,15 720,50 C960,85 1200,20 1440,55 L1440,90 L0,90 Z" fill="#e0f2fe"/>
+  </svg>`;
 
-        function updateProgress() {
-            const progress = (state.completedSections.length / sections.length) * 100;
-            document.getElementById('progress-bar').style.width = `${progress}%`;
-        }
+function verseCard(v) {
+    return `<div class="verse-card"><span class="num-badge">${v.num}</span>
+      <p class="verse"><span>${v.first}</span><span>${v.second}</span></p></div>`;
+}
 
-        function goToSection(id) {
-            state.currentSection = id;
-            render();
-        }
+// ===== بناء الشرائح =====
+const slides = [];
+function addSlide(sectionId, html) { slides.push({ sectionId, html }); }
 
-        function markComplete(id) {
-            if (!state.completedSections.includes(id)) {
-                state.completedSections.push(id);
-            }
-        }
+// 0: المقدمة
+addSlide(0, `<div class="slide-body" style="text-align:center;align-items:center">
+    <span class="kicker" style="align-self:center">اللغة العربية • الصف الخامس</span>
+    <h1>نصائح <span style="color:var(--coral-dark)">طبيب</span></h1>
+    <p class="lead" style="margin:3cqh 0">قصيدة توجيهية في الصحة والعافية 🩺</p>
+    <p class="teacher">من إعداد: الأستاذ خليل البلوشي</p>
+  </div>`);
+addSlide(0, `<span class="kicker">المقدمة</span><div class="slide-body">
+    <h2>عن <span class="hl">الشاعر</span> ✍️</h2>
+    <div class="card coral tilt-l"><p class="big"><span class="hl-sun">أحمد الفارسي</span> — طبيب وشاعر عُماني</p>
+    <p class="lead" style="margin-top:2cqh">جمع بين مهنة الطب والشعر، فقدّم نصائحه الطبية في قالب شعري جميل</p></div>
+  </div>`);
+addSlide(0, `<span class="kicker sky">المقدمة</span><div class="slide-body">
+    <h2>ماذا <span class="hl">ستتعلم؟</span></h2>
+    <div class="grid2">
+      <div class="goal"><span class="num-badge">١</span>قراءة القصيدة وفهم أبياتها</div>
+      <div class="goal"><span class="num-badge">٢</span>استخراج النصائح الصحية والطبية</div>
+      <div class="goal"><span class="num-badge">٣</span>تحليل الأساليب الأدبية المستخدمة</div>
+      <div class="goal"><span class="num-badge">٤</span>حفظ القصيدة كاملة</div>
+    </div></div>`);
+addSlide(0, `<span class="kicker sun">المقدمة</span><div class="slide-body">
+    <h2>💡 الفكرة <span class="hl">العامة</span></h2>
+    <div class="card sun"><p class="big">يقدم الشاعر مجموعة من النصائح الصحية والطبية للحفاظ على صحة الجسم والعقل،
+    مستخدماً أسلوب <span class="hl-sun">الأمر والنهي</span> لإقناع القارئ بأهمية هذه النصائح.</p></div>
+  </div>`);
 
-        // Section Renderers
-        function renderIntroduction() {
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 border-2 border-green-200 shadow-lg">
-                        <h2 class="text-3xl font-bold text-green-800 mb-6 text-center">🌟 مرحباً بك في درس نصائح طبيب</h2>
-                        
-                        <div class="flex justify-center mb-6">
-                            <div class="bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-2xl p-6 shadow-xl">
-                                <div class="text-6xl text-center mb-2 heartbeat">🩺</div>
-                                <p class="text-center font-bold">قصيدة توجيهية في الصحة والعافية</p>
-                            </div>
-                        </div>
+// 1: القصيدة — بيتان في كل شريحة
+for (let i = 0; i < verses.length; i += 2) {
+    const last = i + 2 >= verses.length;
+    addSlide(1, `<span class="kicker">القصيدة • أحمد الفارسي</span><div class="slide-body">
+      ${verseCard(verses[i])}${verseCard(verses[i + 1])}
+      ${last ? '<span class="note-bar">📝 يُطلب حفظ القصيدة كاملة</span>' : ''}
+    </div>`);
+}
 
-                        <!-- معلومات عن الشاعر -->
-                        <div class="bg-white rounded-xl p-5 mb-6 border-2 border-green-200">
-                            <h3 class="text-xl font-bold text-green-700 mb-3 flex items-center gap-2">
-                                <span class="text-2xl">✍️</span> عن الشاعر
-                            </h3>
-                            <div class="bg-green-50 rounded-lg p-4">
-                                <p class="text-lg text-gray-700"><strong>أحمد الفارسي</strong> - طبيب وشاعر عُماني</p>
-                                <p class="text-gray-600 mt-2">جمع بين مهنة الطب والشعر، فقدّم نصائحه الطبية في قالب شعري جميل</p>
-                            </div>
-                        </div>
+// 2: شرح الأبيات — بيت واحد في كل شريحة
+verses.forEach((v, i) => {
+    addSlide(2, `<span class="kicker sky">شرح الأبيات • البيت ${v.num}</span><div class="slide-body">
+      ${verseCard(v)}
+      <div class="explain-box"><b>الشرح:</b> ${verseExplanations[i].explanation}</div>
+    </div>`);
+});
 
-                        <div class="bg-white/80 rounded-xl p-6 mb-6">
-                            <h3 class="text-xl font-bold text-green-700 mb-4">📖 ماذا ستتعلم؟</h3>
-                            <ul class="space-y-3 text-lg text-gray-700">
-                                <li class="flex items-center gap-3">
-                                    <span class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold">١</span>
-                                    <span>قراءة القصيدة وفهم أبياتها</span>
-                                </li>
-                                <li class="flex items-center gap-3">
-                                    <span class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold">٢</span>
-                                    <span>استخراج النصائح الصحية والطبية</span>
-                                </li>
-                                <li class="flex items-center gap-3">
-                                    <span class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold">٣</span>
-                                    <span>تحليل الأساليب الأدبية المستخدمة</span>
-                                </li>
-                                <li class="flex items-center gap-3">
-                                    <span class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold">٤</span>
-                                    <span>حفظ القصيدة كاملة</span>
-                                </li>
-                            </ul>
-                        </div>
+// 3: النصائح الطبية
+addSlide(3, `<span class="kicker">النصائح الطبية</span><div class="slide-body" style="text-align:center;align-items:center">
+    <h2>💊 النصائح الصحية والطبية</h2>
+    <p class="big">استخرج الشاعر <span class="hl-sun">ست نصائح صحية</span> مهمة للحفاظ على الصحة</p>
+  </div>`);
+for (let i = 0; i < healthAdvices.length; i += 3) {
+    addSlide(3, `<span class="kicker">النصائح الطبية</span><div class="slide-body"><div class="grid3">
+      ${healthAdvices.slice(i, i + 3).map((a, j) => `<div class="advice-card ${j === 1 ? 'tilt-r' : 'tilt-l'}">
+        <div class="ic">${a.icon}</div><h3>${a.title}</h3><p>${a.description}</p>
+        <span class="vref">البيت رقم ${a.verse}</span></div>`).join('')}
+    </div></div>`);
+}
+addSlide(3, `<span class="kicker sky">النصائح الطبية</span><div class="slide-body">
+    <h2>🎯 السبب <span class="hl">والنتيجة</span></h2>
+    <table><thead><tr><th>السبب</th><th></th><th>النتيجة</th></tr></thead><tbody>
+      <tr><td>ممارسة الرياضة</td><td class="arrow-cell">◀</td><td>جسم سليم</td></tr>
+      <tr><td>الجسم السليم</td><td class="arrow-cell">◀</td><td>عقل سليم</td></tr>
+      <tr><td>زيارة الطبيب</td><td class="arrow-cell">◀</td><td>تأخذ النصح الحكيم</td></tr>
+      <tr><td>النوم المبكر</td><td class="arrow-cell">◀</td><td>راحة الجسم وشفاؤه</td></tr>
+    </tbody></table></div>`);
 
-                        <div class="bg-gradient-to-r from-amber-100 to-yellow-100 rounded-xl p-5 border-2 border-amber-300">
-                            <h4 class="text-lg font-bold text-amber-700 mb-2 flex items-center gap-2">
-                                <span class="text-2xl">💡</span> الفكرة العامة
-                            </h4>
-                            <p class="text-gray-700">
-                                يقدم الشاعر مجموعة من النصائح الصحية والطبية للحفاظ على صحة الجسم والعقل،
-                                مستخدماً أسلوب <strong>الأمر والنهي</strong> لإقناع القارئ بأهمية هذه النصائح.
-                            </p>
-                        </div>
-                    </div>
-                    
-                    <button onclick="markComplete(0); goToSection(1);" class="w-full py-4 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-xl font-bold rounded-xl hover:from-green-600 hover:to-emerald-600 transition-all transform hover:scale-[1.02] shadow-lg">
-                        اقرأ القصيدة ←
-                    </button>
-                </div>
-            `;
-        }
+// 4: التحليل الأدبي
+addSlide(4, `<span class="kicker navy">التحليل الأدبي</span><div class="slide-body">
+    <h2>📢 أسلوب <span class="hl">الأمر والنهي</span></h2>
+    <p class="lead" style="margin-bottom:3cqh">استخدم الشاعر أسلوب الأمر والنهي كثيراً؛ لأنه يقدم نصائح توجيهية</p>
+    <div class="grid2">
+      <div class="card"><p class="big" style="margin-bottom:1.6cqh">✅ أفعال الأمر</p>
+        ${['خُذْ', 'راقِبْ', 'أَبْقِ', 'كُنْ', 'زُرْ', 'نَمْ'].map(v => `<span class="chip">${v}</span>`).join('')}</div>
+      <div class="card coral"><p class="big" style="margin-bottom:1.6cqh">❌ أسلوب النهي</p>
+        <span class="chip coral">لا تَتْرُكْهُ</span>
+        <p class="lead" style="margin-top:1.6cqh">الغرض: النصح والإرشاد</p></div>
+    </div></div>`);
 
-        function renderPoem() {
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 border-2 border-emerald-200">
-                        <h2 class="text-2xl font-bold text-emerald-800 mb-6 text-center">📜 قصيدة نصائح طبيب</h2>
-                        
-                        <div class="space-y-3">
-                            ${verses.map(v => `
-                                <div class="verse-box rounded-xl p-4 card-hover cursor-pointer" onclick="highlightVerse(${v.num})">
-                                    <div class="flex items-center gap-2 mb-2">
-                                        <span class="bg-emerald-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">${v.num}</span>
-                                    </div>
-                                    <div class="verse-grid">
-                                        <p>${v.first}</p>
-                                        <p>${v.second}</p>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
+const beauty = [
+  ['تشبيه', 'البيت الأول', '"وتُمْضِيَ <b>دَرْبَ</b> عُمْرِكَ مُسْتَقيما"', '<b>شبّه العمر بالطريق (الدرب)</b> الذي يسير فيه الإنسان، وهو تشبيه بليغ يُجسّد الحياة كرحلة.'],
+  ['التشبيه', 'البيت التاسع', '"فَكَمْ قَدْ <b>طَبَّبَ</b> النَّوْمُ الجُسوما"', '<b>تشبيه ضمني:</b> شبّه النوم بالطبيب الذي يُعالج ويُداوي الأجسام، وحذف المشبه به (الطبيب) وأبقى شيئاً من لوازمه (طَبَّبَ).'],
+  ['كناية', 'البيت السادس', '"وَأَبْقِ الجِسْمَ <b>مَمْشوقاً وَسيما</b>"', '<b>كناية عن الصحة والعافية:</b> فالجسم الممشوق الوسيم دليل على صحته وسلامته.'],
+  ['تضاد', 'البيت الرابع', '"صِحَّةَ البَدَنِ <b>المُعافَى</b>" ≠ "<b>مُعْتَلاًّ سَقيما</b>"', '<b>طباق بين (المعافى) و(معتلاً سقيما):</b> يُبرز الفرق بين الصحة والمرض ويُقوّي المعنى.'],
+  ['أسلوب شرط', 'البيت الأول والثالث', '"<b>إذا ما</b> شِئْتَ..." - "<b>إذا ما</b> كُنْتَ..."', '<b>أسلوب شرط:</b> يربط بين السبب والنتيجة، ويُحفّز المتلقي على اتباع النصيحة.'],
+  ['تشابه النهايتين', 'البيت الأول', '"تَحْيَا <b>سَليما</b>" - "عُمْرِكَ <b>مُسْتَقيما</b>"', '<b>التصريع:</b> تشابه نهاية الشطرين في القافية، يُضفي جمالاً موسيقياً على البيت.']
+];
+for (let i = 0; i < beauty.length; i += 2) {
+    addSlide(4, `<span class="kicker navy">التحليل الأدبي • مواطن الجمال ✨</span><div class="slide-body"><div class="grid2">
+      ${beauty.slice(i, i + 2).map((b, j) => `<div class="card ${j ? 'coral tilt-r' : 'tilt-l'}">
+        <span class="chip ${j ? 'coral' : ''}" style="font-size:2.2cqw">${b[0]}</span>
+        <span class="lead" style="font-size:2.4cqw"> ${b[1]}</span>
+        <p class="verse" style="font-size:2.8cqw;margin:1.6cqh 0">${b[2]}</p>
+        <p class="lead" style="font-size:2.35cqw">🎨 ${b[3]}</p></div>`).join('')}
+    </div></div>`);
+}
+addSlide(4, `<span class="kicker navy">التحليل الأدبي</span><div class="slide-body">
+    <h2>📊 صفات الجسم <span class="hl">السليم والمريض</span></h2>
+    <div class="grid2">
+      <div class="card" style="text-align:center"><p class="big">الجسم السليم 💪</p>
+        ${['سليم', 'معافى', 'ممشوق', 'وسيم'].map(s => `<span class="chip">${s}</span>`).join('')}</div>
+      <div class="card coral" style="text-align:center"><p class="big">الجسم المريض 🤒</p>
+        ${['معتل', 'سقيم'].map(s => `<span class="chip coral">${s}</span>`).join('')}</div>
+    </div></div>`);
+addSlide(4, `<span class="kicker sun">التحليل الأدبي</span><div class="slide-body">
+    <h2>💎 حكمة مشهورة <span class="hl">في القصيدة</span></h2>
+    <div class="grid2">
+      <div class="card sun" style="text-align:center"><p class="big">"العقل السليم في الجسم السليم"</p>
+        <p class="verse" style="font-size:2.5cqw;margin-top:1.6cqh">البيت الثالث: إذا ما كُنْتَ ذا جِسْمٍ سَليمٍ *** سَتُؤْتَى هَكَذا عَقْلاً سَليما</p></div>
+      <div class="card sun" style="text-align:center"><p class="big">"المَعِدَةُ بَيْتُ الدَّاءِ"</p>
+        <p class="verse" style="font-size:2.5cqw;margin-top:1.6cqh">البيت السابع: طَعامُكَ والشَّرابُ هُما غِذاءٌ *** فَكُنْ عِنْدَ اخْتِيارِهِما عَليما</p></div>
+    </div></div>`);
 
-                        <div class="mt-6 bg-amber-50 rounded-xl p-4 border-2 border-amber-200">
-                            <p class="text-center text-amber-700 font-bold">
-                                📝 يُطلب حفظ القصيدة كاملة
-                            </p>
-                        </div>
-                    </div>
+// 5: الاختبار (شريحة تفاعلية) ثم الاحتفال
+const quizSlideIndex = slides.length;
+addSlide(5, ''); // تُرسم ديناميكيًا
+const celebrationSlideIndex = slides.length;
+addSlide(5, ''); // تُرسم ديناميكيًا
 
-                    <div class="flex gap-4 lesson-nav-actions">
-                        <button onclick="goToSection(0)" class="flex-1 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition-all">→ السابق</button>
-                        <button onclick="markComplete(1); goToSection(2);" class="flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold rounded-xl hover:from-emerald-600 hover:to-teal-600 transition-all">شرح الأبيات ←</button>
-                    </div>
-                </div>
-            `;
-        }
+// 6: الحفظ
+for (let i = 0; i < verses.length; i += 5) {
+    addSlide(6, `<span class="kicker">الحفظ • الأبيات ${i + 1} - ${i + 5}</span><div class="slide-body">
+      ${i === 0 ? '<span class="note-bar" style="margin-bottom:2.6cqh">📝 يُطلب حفظ القصيدة كاملة (10 أبيات)</span>' : ''}
+      <div class="memorize-grid" style="grid-template-columns:1fr">${verses.slice(i, i + 5).map(v =>
+        `<p class="verse" style="font-size:2.5cqw">${v.num}. ${v.first} <span style="color:var(--coral-dark)">***</span> ${v.second}</p>`).join('')}</div>
+    </div>`);
+}
+addSlide(6, `<span class="kicker sky">الحفظ</span><div class="slide-body">
+    <h2>💡 نصائح <span class="hl">لحفظ القصيدة</span></h2>
+    <ul class="tips">
+      <li><span class="tick">✓</span>اقرأ القصيدة كاملة عدة مرات</li>
+      <li><span class="tick">✓</span>احفظ بيتين أو ثلاثة كل يوم</li>
+      <li><span class="tick">✓</span>افهم معنى كل بيت قبل حفظه</li>
+      <li><span class="tick">✓</span>سمّع لنفسك أو لزميلك</li>
+      <li><span class="tick">✓</span>راجع ما حفظته يومياً</li>
+    </ul></div>`);
+addSlide(6, `<div class="slide-body" style="text-align:center;align-items:center">
+    <div style="font-size:9cqw">🎉</div>
+    <h2>تهانينا! أكملت الدرس بنجاح</h2>
+    <p class="lead">تعلمت قصيدة نصائح طبيب وفهمت معانيها ونصائحها الصحية</p>
+  </div>`);
 
-        function highlightVerse(num) {
-            state.currentVerse = num;
-        }
+// 7: ملخص المذاكرة والامتحان
+const summaryItems = [
+    ['🗺️', 'خريطة الفاحص', 'العمليات العقلية الست وكلمات السؤال وكيف تجيب بدقة'],
+    ['🔑', 'الكلمة المفتاحية', 'مفاتيح المهمة والموضوع والحدود بمثال محلول خطوة خطوة'],
+    ['📖', 'شرح بيتًا بيتًا', 'مع سؤال محتمل وإجابته النموذجية لكل بيت'],
+    ['💊', 'النصائح السبع', 'مرقمة بأبياتها، وجدول: ماذا أفعل كل يوم؟'],
+    ['🏆', 'خطة الحفظ', 'جلسات قصيرة وطريقة البيت التالي وإخفاء الكلمات'],
+    ['✅', 'تدريب الامتحان', '18 سؤالًا متدرجًا ونموذج إجابة منفصل في الآخر']
+];
+for (let i = 0; i < summaryItems.length; i += 3) {
+    addSlide(7, `<span class="kicker sun">ملخص المذاكرة والامتحان</span><div class="slide-body">
+      ${i === 0 ? `<h2 style="text-align:center">🗂️ ملخص <span class="hl">المذاكرة والامتحان</span></h2>
+      <p class="lead" style="text-align:center;margin-bottom:2cqh">ملخص «نصائح طبيب» بعين الفاحص الاختباري: كل ما تحتاجه للمذاكرة والاستعداد للامتحان في مكان واحد.</p>` : ''}
+      <div class="grid3">${summaryItems.slice(i, i + 3).map(it =>
+        `<div class="sum-card"><div class="ic">${it[0]}</div><h3>${it[1]}</h3><p>${it[2]}</p></div>`).join('')}</div>
+    </div>`);
+}
+addSlide(7, `<span class="kicker sun">ملخص المذاكرة والامتحان</span>
+  <div class="slide-body" style="text-align:center;align-items:center">
+    <h2>جاهز <span class="hl">للامتحان؟</span></h2>
+    <div style="display:flex;gap:2.4cqw;flex-wrap:wrap;justify-content:center;margin:2cqh 0 3.4cqh">
+      <a class="btn sky" href="summary.html">📖 قراءة الملخص</a>
+      <a class="btn sun" href="summary.html#print">🖨️ تنزيل / طباعة PDF</a>
+    </div>
+    <p class="lead">للحصول على نسخة PDF: افتح الملخص ثم اضغط زر «طباعة / حفظ PDF» في أعلاه، واختر «حفظ بتنسيق PDF».</p>
+    <p class="teacher" style="margin-top:4cqh">من إعداد: الأستاذ خليل البلوشي</p>
+  </div>`);
 
-        function renderExplanation() {
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border-2 border-blue-200">
-                        <h2 class="text-2xl font-bold text-blue-800 mb-6 text-center">📖 شرح الأبيات</h2>
-                        
-                        <div class="space-y-4">
-                            ${verses.map((v, i) => `
-                                <div class="bg-white rounded-xl p-4 border-2 border-blue-200 card-hover">
-                                    <div class="flex items-center gap-2 mb-3">
-                                        <span class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">${v.num}</span>
-                                        <span class="text-sm text-blue-600 font-bold">البيت ${v.num}</span>
-                                    </div>
-                                    <div class="bg-blue-50 rounded-lg p-3 mb-3">
-                                        <p class="verse-line">${v.first} *** ${v.second}</p>
-                                    </div>
-                                    <div class="bg-green-50 rounded-lg p-3 border border-green-200">
-                                        <p class="text-sm text-green-700"><strong>الشرح:</strong> ${verseExplanations[i].explanation}</p>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
+// ===== رسم شريحتي الاختبار والاحتفال =====
+function quizHTML() {
+    const q = quizQuestions[state.currentQuizIndex];
+    const letters = ['أ', 'ب', 'ج'];
+    return `<span class="kicker sky">الاختبار • السؤال ${state.currentQuizIndex + 1} من ${quizQuestions.length}</span>
+    <div class="slide-body">
+      <p class="q-text">✅ ${q.question}</p>
+      <div>${q.options.map((option, index) => {
+          let cls = 'opt';
+          if (state.selectedAnswer !== null) {
+              if (index === q.correct) cls += ' correct';
+              else if (state.selectedAnswer === index) cls += ' wrong';
+              else cls += ' dim';
+          }
+          return `<button class="${cls}" onclick="handleQuizAnswer(${index})" ${state.selectedAnswer !== null ? 'disabled' : ''}>
+            <span class="letter">${letters[index]}</span>${option}</button>`;
+      }).join('')}</div>
+      ${state.showResult ? `<div class="feedback ${state.isCorrect ? 'ok' : 'no'}">
+          ${state.isCorrect ? '🎉 إجابة صحيحة!' : '💡 إجابة خاطئة'} — ${q.explanation}
+          <div style="margin-top:2cqh"><button class="btn" onclick="nextQuestion()">
+            ${state.currentQuizIndex < quizQuestions.length - 1 ? 'السؤال التالي ◀' : 'عرض النتيجة 🏆'}</button></div>
+        </div>` : ''}
+    </div>`;
+}
+function celebrationHTML() {
+    return `<div class="slide-body" style="text-align:center;align-items:center">
+      <div style="font-size:9cqw">🏆</div>
+      <h2>أحسنت! أكملت الاختبار</h2>
+      <div class="score-big">${state.score} / ${quizQuestions.length}</div>
+      <p class="big" style="margin:2.4cqh 0 4cqh">${state.score === quizQuestions.length ? 'ممتاز! إجابات كاملة 🌟' :
+          state.score >= quizQuestions.length * 0.7 ? 'أداء رائع! استمر 👏' : 'راجع الدرس وحاول مرة أخرى 💪'}</p>
+      <div style="display:flex;gap:2.4cqw;flex-wrap:wrap;justify-content:center">
+        <button class="btn sun" onclick="resetQuiz()">أعد الاختبار</button>
+        <button class="btn" onclick="goToSection(6)">الحفظ ◀</button>
+      </div></div>`;
+}
 
-                    <div class="flex gap-4 lesson-nav-actions">
-                        <button onclick="goToSection(1)" class="flex-1 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition-all">→ السابق</button>
-                        <button onclick="markComplete(2); goToSection(3);" class="flex-1 py-3 bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-bold rounded-xl hover:from-blue-600 hover:to-indigo-600 transition-all">النصائح الطبية ←</button>
-                    </div>
-                </div>
-            `;
-        }
+// ===== محرك التنقل =====
+const slidesEl = document.getElementById('slides');
+slides.forEach((s, i) => {
+    const el = document.createElement('section');
+    el.className = 'slide';
+    el.dataset.index = i;
+    el.innerHTML = decor + s.html;
+    slidesEl.appendChild(el);
+});
+const slideEls = [...slidesEl.children];
 
-        function renderAdvices() {
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-gradient-to-br from-rose-50 to-pink-50 rounded-2xl p-6 border-2 border-rose-200">
-                        <h2 class="text-2xl font-bold text-rose-800 mb-6 text-center">💊 النصائح الصحية والطبية</h2>
-                        
-                        <div class="bg-white rounded-xl p-5 mb-6 border-2 border-rose-200">
-                            <p class="text-gray-700 text-center text-lg">
-                                استخرج الشاعر <strong class="text-rose-600">ست نصائح صحية</strong> مهمة للحفاظ على الصحة
-                            </p>
-                        </div>
+function markComplete(id) {
+    if (!state.completedSections.includes(id)) state.completedSections.push(id);
+}
+function sectionStart(id) { return slides.findIndex(s => s.sectionId === id); }
+function goToSection(id) { toggleMenu(false); goToSlide(sectionStart(id)); }
 
-                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            ${healthAdvices.map(advice => `
-                                <div class="advice-card bg-white rounded-xl p-5 border-2 border-rose-200 shadow-md">
-                                    <div class="text-4xl text-center mb-3">${advice.icon}</div>
-                                    <h3 class="text-lg font-bold text-rose-700 text-center mb-2">${advice.title}</h3>
-                                    <p class="text-gray-600 text-center text-sm mb-3">${advice.description}</p>
-                                    <div class="bg-rose-50 rounded-lg p-2 text-center">
-                                        <span class="text-xs text-rose-600">البيت رقم ${advice.verse}</span>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
+function render() {
+    slideEls[quizSlideIndex].innerHTML = decor + quizHTML();
+    slideEls[celebrationSlideIndex].innerHTML = decor + celebrationHTML();
+    slideEls.forEach((el, i) => el.classList.toggle('active', i === state.slide));
+    document.getElementById('progress-bar').style.width = ((state.slide + 1) / slides.length * 100) + '%';
+    document.getElementById('slide-counter').textContent = (state.slide + 1) + ' / ' + slides.length;
+    document.getElementById('section-label').textContent =
+        sections[slides[state.slide].sectionId].icon + ' ' + sections[slides[state.slide].sectionId].title;
+    document.getElementById('btn-prev').disabled = state.slide === 0;
+    document.getElementById('btn-next').disabled = state.slide === slides.length - 1;
+    history.replaceState(null, '', '#slide=' + (state.slide + 1));
+}
+function goToSlide(n) {
+    const target = Math.max(0, Math.min(slides.length - 1, n));
+    // إكمال الأقسام التي تجاوزناها
+    for (let i = 0; i < target; i++) {
+        if (slides[i].sectionId !== slides[target].sectionId) markComplete(slides[i].sectionId);
+    }
+    state.slide = target;
+    render();
+}
+function nextSlide() { goToSlide(state.slide + 1); }
+function prevSlide() { goToSlide(state.slide - 1); }
 
-                        <div class="mt-6 bg-gradient-to-r from-green-100 to-emerald-100 rounded-xl p-5 border-2 border-green-300">
-                            <h3 class="text-lg font-bold text-green-700 mb-3 text-center">🎯 السبب والنتيجة</h3>
-                            <div class="overflow-x-auto">
-                                <table class="w-full lesson-table">
-                                    <thead>
-                                        <tr class="bg-green-200">
-                                            <th class="p-3 text-right">السبب</th>
-                                            <th class="p-3 text-right">النتيجة</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr class="bg-white">
-                                            <td class="p-3">ممارسة الرياضة</td>
-                                            <td class="p-3">جسم سليم</td>
-                                        </tr>
-                                        <tr class="bg-green-50">
-                                            <td class="p-3">الجسم السليم</td>
-                                            <td class="p-3">عقل سليم</td>
-                                        </tr>
-                                        <tr class="bg-white">
-                                            <td class="p-3">زيارة الطبيب</td>
-                                            <td class="p-3">تأخذ النصح الحكيم</td>
-                                        </tr>
-                                        <tr class="bg-green-50">
-                                            <td class="p-3">النوم المبكر</td>
-                                            <td class="p-3">راحة الجسم وشفاؤه</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-4 lesson-nav-actions">
-                        <button onclick="goToSection(2)" class="flex-1 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition-all">→ السابق</button>
-                        <button onclick="markComplete(3); goToSection(4);" class="flex-1 py-3 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold rounded-xl hover:from-rose-600 hover:to-pink-600 transition-all">التحليل الأدبي ←</button>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderAnalysis() {
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-gradient-to-br from-purple-50 to-violet-50 rounded-2xl p-6 border-2 border-purple-200">
-                        <h2 class="text-2xl font-bold text-purple-800 mb-6 text-center">🔍 التحليل الأدبي والفني</h2>
-                        
-                        <!-- أسلوب الأمر والنهي -->
-                        <div class="bg-white rounded-xl p-5 mb-4 border-2 border-purple-200">
-                            <h3 class="text-lg font-bold text-purple-700 mb-4 flex items-center gap-2">
-                                <span class="text-2xl">📢</span> أسلوب الأمر والنهي
-                            </h3>
-                            <p class="text-gray-600 mb-4">استخدم الشاعر أسلوب الأمر والنهي كثيراً؛ لأنه يقدم نصائح توجيهية</p>
-                            
-                            <div class="grid md:grid-cols-2 gap-4">
-                                <div class="bg-green-50 rounded-lg p-4 border border-green-200">
-                                    <h4 class="font-bold text-green-700 mb-2">✅ أفعال الأمر</h4>
-                                    <div class="flex flex-wrap gap-2">
-                                        ${['خُذْ', 'راقِبْ', 'أَبْقِ', 'كُنْ', 'زُرْ', 'نَمْ'].map(v => `
-                                            <span class="bg-green-200 text-green-800 px-3 py-1 rounded-full text-sm font-bold">${v}</span>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                                <div class="bg-red-50 rounded-lg p-4 border border-red-200">
-                                    <h4 class="font-bold text-red-700 mb-2">❌ أسلوب النهي</h4>
-                                    <div class="flex flex-wrap gap-2">
-                                        <span class="bg-red-200 text-red-800 px-3 py-1 rounded-full text-sm font-bold">لا تَتْرُكْهُ</span>
-                                    </div>
-                                    <p class="text-xs text-gray-500 mt-2">الغرض: النصح والإرشاد</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- مواطن الجمال والأساليب البلاغية -->
-                        <div class="bg-gradient-to-r from-pink-50 to-rose-50 rounded-xl p-5 mb-4 border-2 border-pink-200">
-                            <h3 class="text-lg font-bold text-pink-700 mb-4 flex items-center gap-2">
-                                <span class="text-2xl">✨</span> مواطن الجمال (الأساليب البلاغية)
-                            </h3>
-                            
-                            <div class="space-y-4">
-                                <!-- التشبيه -->
-                                <div class="bg-white rounded-lg p-4 border border-pink-200">
-                                    <h4 class="font-bold text-pink-700 mb-2 flex items-center gap-2">
-                                        <span class="bg-pink-500 text-white px-2 py-1 rounded text-xs">تشبيه</span>
-                                        البيت الأول
-                                    </h4>
-                                    <p class="text-gray-700 mb-2">"وتُمْضِيَ <strong class="text-pink-600">دَرْبَ</strong> عُمْرِكَ مُسْتَقيما"</p>
-                                    <p class="text-sm text-gray-600 bg-pink-50 p-2 rounded">🎨 <strong>شبّه العمر بالطريق (الدرب)</strong> الذي يسير فيه الإنسان، وهو تشبيه بليغ يُجسّد الحياة كرحلة.</p>
-                                </div>
-
-                                <!-- التشبيه -->
-                                <div class="bg-white rounded-lg p-4 border border-pink-200">
-                                    <h4 class="font-bold text-pink-700 mb-2 flex items-center gap-2">
-                                        <span class="bg-purple-500 text-white px-2 py-1 rounded text-xs">التشبيه</span>
-                                        البيت التاسع
-                                    </h4>
-                                    <p class="text-gray-700 mb-2">"فَكَمْ قَدْ <strong class="text-purple-600">طَبَّبَ</strong> النَّوْمُ الجُسوما"</p>
-                                    <p class="text-sm text-gray-600 bg-purple-50 p-2 rounded">🎨 <strong>تشبيه ضمني :</strong> شبّه النوم بالطبيب الذي يُعالج ويُداوي الأجسام، وحذف المشبه به (الطبيب) وأبقى شيئاً من لوازمه (طَبَّبَ).</p>
-                                </div>
-
-                                <!-- الكناية -->
-                                <div class="bg-white rounded-lg p-4 border border-pink-200">
-                                    <h4 class="font-bold text-pink-700 mb-2 flex items-center gap-2">
-                                        <span class="bg-amber-500 text-white px-2 py-1 rounded text-xs">كناية</span>
-                                        البيت السادس
-                                    </h4>
-                                    <p class="text-gray-700 mb-2">"وَأَبْقِ الجِسْمَ <strong class="text-amber-600">مَمْشوقاً وَسيما</strong>"</p>
-                                    <p class="text-sm text-gray-600 bg-amber-50 p-2 rounded">🎨 <strong>كناية عن الصحة والعافية:</strong> فالجسم الممشوق الوسيم دليل على صحته وسلامته.</p>
-                                </div>
-
-                                <!-- التضاد -->
-                                <div class="bg-white rounded-lg p-4 border border-pink-200">
-                                    <h4 class="font-bold text-pink-700 mb-2 flex items-center gap-2">
-                                        <span class="bg-blue-500 text-white px-2 py-1 rounded text-xs">تضاد</span>
-                                        البيت الرابع
-                                    </h4>
-                                    <p class="text-gray-700 mb-2">"صِحَّةَ البَدَنِ <strong class="text-blue-600">المُعافَى</strong>" ≠ "<strong class="text-red-600">مُعْتَلاًّ سَقيما</strong>"</p>
-                                    <p class="text-sm text-gray-600 bg-blue-50 p-2 rounded">🎨 <strong>طباق بين (المعافى) و(معتلاً سقيما):</strong> يُبرز الفرق بين الصحة والمرض ويُقوّي المعنى.</p>
-                                </div>
-
-                                <!-- أسلوب الشرط -->
-                                <div class="bg-white rounded-lg p-4 border border-pink-200">
-                                    <h4 class="font-bold text-pink-700 mb-2 flex items-center gap-2">
-                                        <span class="bg-teal-500 text-white px-2 py-1 rounded text-xs">أسلوب شرط</span>
-                                        البيت الأول والثالث
-                                    </h4>
-                                    <p class="text-gray-700 mb-2">"<strong class="text-teal-600">إذا ما</strong> شِئْتَ..." - "<strong class="text-teal-600">إذا ما</strong> كُنْتَ..."</p>
-                                    <p class="text-sm text-gray-600 bg-teal-50 p-2 rounded">🎨 <strong>أسلوب شرط:</strong> يربط بين السبب والنتيجة، ويُحفّز المتلقي على اتباع النصيحة.</p>
-                                </div>
-
-                                <!-- تشابه النهايتين -->
-                                <div class="bg-white rounded-lg p-4 border border-pink-200">
-                                    <h4 class="font-bold text-pink-700 mb-2 flex items-center gap-2">
-                                        <span class="bg-indigo-500 text-white px-2 py-1 rounded text-xs">تشابه النهايتين</span>
-                                        البيت الأول
-                                    </h4>
-                                    <p class="text-gray-700 mb-2">"تَحْيَا <strong class="text-indigo-600">سَليما</strong>" - "عُمْرِكَ <strong class="text-indigo-600">مُسْتَقيما</strong>"</p>
-                                    <p class="text-sm text-gray-600 bg-indigo-50 p-2 rounded">🎨 <strong>التصريع:</strong> تشابه نهاية الشطرين في القافية، يُضفي جمالاً موسيقياً على البيت.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- الصفات -->
-                        <div class="bg-white rounded-xl p-5 mb-4 border-2 border-purple-200">
-                            <h3 class="text-lg font-bold text-purple-700 mb-4">📊 صفات الجسم السليم والمريض</h3>
-                            <div class="grid md:grid-cols-2 gap-4">
-                                <div class="bg-emerald-50 rounded-lg p-4">
-                                    <h4 class="font-bold text-emerald-700 mb-2 text-center">الجسم السليم 💪</h4>
-                                    <div class="flex flex-wrap gap-2 justify-center">
-                                        ${['سليم', 'معافى', 'ممشوق', 'وسيم'].map(s => `
-                                            <span class="bg-emerald-200 text-emerald-800 px-3 py-1 rounded-full text-sm">${s}</span>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                                <div class="bg-orange-50 rounded-lg p-4">
-                                    <h4 class="font-bold text-orange-700 mb-2 text-center">الجسم المريض 🤒</h4>
-                                    <div class="flex flex-wrap gap-2 justify-center">
-                                        ${['معتل', 'سقيم'].map(s => `
-                                            <span class="bg-orange-200 text-orange-800 px-3 py-1 rounded-full text-sm">${s}</span>
-                                        `).join('')}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- الحكمة المشهورة -->
-                        <div class="bg-gradient-to-r from-amber-100 to-yellow-100 rounded-xl p-5 border-2 border-amber-300">
-                            <h3 class="text-lg font-bold text-amber-700 mb-3">💎 حكمة مشهورة في القصيدة</h3>
-                            <div class="bg-white rounded-lg p-4">
-                                <p class="text-xl text-center text-gray-800 font-bold mb-2">"العقل السليم في الجسم السليم"</p>
-                                <p class="text-sm text-gray-600 text-center">البيت الثالث: إذا ما كُنْتَ ذا جِسْمٍ سَليمٍ *** سَتُؤْتَى هَكَذا عَقْلاً سَليما</p>
-                            </div>
-                            <div class="mt-3 bg-white rounded-lg p-4">
-                                <p class="text-xl text-center text-gray-800 font-bold mb-2">"المَعِدَةُ بَيْتُ الدَّاءِ"</p>
-                                <p class="text-sm text-gray-600 text-center">البيت السابع: طَعامُكَ والشَّرابُ هُما غِذاءٌ *** فَكُنْ عِنْدَ اخْتِيارِهِما عَليما</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-4 lesson-nav-actions">
-                        <button onclick="goToSection(3)" class="flex-1 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition-all">→ السابق</button>
-                        <button onclick="markComplete(4); goToSection(5);" class="flex-1 py-3 bg-gradient-to-r from-purple-500 to-violet-500 text-white font-bold rounded-xl hover:from-purple-600 hover:to-violet-600 transition-all">الاختبار ←</button>
-                    </div>
-                </div>
-            `;
-        }
-
-        function handleQuizAnswer(optionIndex) {
-            if (state.selectedAnswer !== null) return;
-            
-            state.selectedAnswer = optionIndex;
-            state.isCorrect = optionIndex === quizQuestions[state.currentQuizIndex].correct;
-            if (state.isCorrect) state.score++;
-            state.showResult = true;
-            render();
-        }
-
-        function nextQuestion() {
-            if (state.currentQuizIndex < quizQuestions.length - 1) {
-                state.currentQuizIndex++;
-                state.selectedAnswer = null;
-                state.isCorrect = null;
-                state.showResult = false;
-            } else {
-                state.showCelebration = true;
-                markComplete(5);
-            }
-            render();
-        }
-
-        function resetQuiz() {
-            state.currentQuizIndex = 0;
-            state.score = 0;
-            state.selectedAnswer = null;
-            state.isCorrect = null;
-            state.showResult = false;
-            state.showCelebration = false;
-            render();
-        }
-
-        function renderQuiz() {
-            if (state.showCelebration) {
-                return `
-                    <div class="bg-gradient-to-br from-yellow-50 to-amber-50 rounded-2xl p-8 border-2 border-yellow-300 text-center animate-fadeIn">
-                        <div class="text-6xl mb-4">🏆</div>
-                        <h2 class="text-3xl font-bold text-amber-800 mb-4">أحسنت! أكملت الاختبار</h2>
-                        <div class="text-6xl font-bold text-amber-600 mb-4">${state.score} / ${quizQuestions.length}</div>
-                        <div class="text-xl text-gray-700 mb-6">
-                            ${state.score === quizQuestions.length ? 'ممتاز! إجابات كاملة 🌟' : 
-                             state.score >= quizQuestions.length * 0.7 ? 'أداء رائع! استمر 👏' : 'راجع الدرس وحاول مرة أخرى 💪'}
-                        </div>
-                        <div class="flex gap-4 lesson-nav-actions">
-                            <button onclick="resetQuiz()" class="flex-1 py-3 bg-amber-500 text-white font-bold rounded-xl hover:bg-amber-600 transition-all">أعد الاختبار</button>
-                            <button onclick="goToSection(6)" class="flex-1 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold rounded-xl hover:from-amber-600 hover:to-orange-600 transition-all">الحفظ ←</button>
-                        </div>
-                    </div>
-                `;
-            }
-
-            const question = quizQuestions[state.currentQuizIndex];
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-2xl p-6 border-2 border-indigo-200">
-                        <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
-                            <h2 class="text-2xl font-bold text-indigo-800">✅ اختبر فهمك</h2>
-                            <div class="bg-indigo-500 text-white px-4 py-2 rounded-full font-bold">${state.currentQuizIndex + 1} / ${quizQuestions.length}</div>
-                        </div>
-
-                        <div class="bg-white rounded-xl p-6 mb-6 border-2 border-indigo-200">
-                            <div class="w-full bg-gray-200 rounded-full h-3 mb-6">
-                                <div class="bg-gradient-to-r from-indigo-500 to-violet-500 h-3 rounded-full transition-all duration-500" style="width: ${((state.currentQuizIndex + 1) / quizQuestions.length) * 100}%"></div>
-                            </div>
-
-                            <p class="text-xl font-bold text-gray-800 mb-6 text-center">${question.question}</p>
-
-                            <div class="grid gap-3">
-                                ${question.options.map((option, index) => {
-                                    let classes = 'w-full py-4 px-6 text-lg font-bold rounded-xl transition-all transform';
-                                    if (state.selectedAnswer === null) {
-                                        classes += ' bg-indigo-100 text-indigo-800 hover:bg-indigo-200 hover:scale-[1.02]';
-                                    } else if (state.selectedAnswer === index) {
-                                        classes += state.isCorrect ? ' bg-green-500 text-white' : ' bg-red-500 text-white';
-                                    } else if (index === question.correct) {
-                                        classes += ' bg-green-500 text-white';
-                                    } else {
-                                        classes += ' bg-gray-100 text-gray-500';
-                                    }
-                                    return `<button onclick="handleQuizAnswer(${index})" ${state.selectedAnswer !== null ? 'disabled' : ''} class="${classes}">${option}</button>`;
-                                }).join('')}
-                            </div>
-
-                            ${state.showResult ? `
-                                <div class="mt-6 p-4 rounded-xl ${state.isCorrect ? 'bg-green-100 border-2 border-green-300' : 'bg-red-100 border-2 border-red-300'}">
-                                    <div class="flex items-center gap-2 mb-2">
-                                        <span class="text-2xl">${state.isCorrect ? '🎉' : '💡'}</span>
-                                        <span class="font-bold ${state.isCorrect ? 'text-green-700' : 'text-red-700'}">${state.isCorrect ? 'إجابة صحيحة!' : 'إجابة خاطئة'}</span>
-                                    </div>
-                                    <p class="text-gray-700">${question.explanation}</p>
-                                    <button onclick="nextQuestion()" class="mt-4 w-full py-3 bg-indigo-500 text-white font-bold rounded-xl hover:bg-indigo-600 transition-all">
-                                        ${state.currentQuizIndex < quizQuestions.length - 1 ? 'السؤال التالي ←' : 'عرض النتيجة 🏆'}
-                                    </button>
-                                </div>
-                            ` : ''}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderMemorization() {
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-gradient-to-br from-teal-50 to-cyan-50 rounded-2xl p-6 border-2 border-teal-200">
-                        <h2 class="text-2xl font-bold text-teal-800 mb-6 text-center">🏆 حفظ القصيدة</h2>
-                        
-                        <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl p-5 mb-6">
-                            <p class="text-xl text-center font-bold">📝 يُطلب حفظ القصيدة كاملة (10 أبيات)</p>
-                        </div>
-
-                        <!-- القصيدة كاملة للحفظ -->
-                        <div class="bg-white rounded-xl p-6 border-2 border-teal-200 mb-6">
-                            <h3 class="text-lg font-bold text-teal-700 mb-4 text-center">📜 نصائح طبيب - أحمد الفارسي</h3>
-                            <div class="space-y-2">
-                                ${verses.map(v => `
-                                    <div class="bg-teal-50 rounded-lg p-3 text-center">
-                                        <p class="verse-line">${v.first} <span class="text-teal-500">***</span> ${v.second}</p>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-
-                        <!-- نصائح للحفظ -->
-                        <div class="bg-gradient-to-r from-violet-100 to-purple-100 rounded-xl p-5 border-2 border-violet-300">
-                            <h3 class="text-lg font-bold text-violet-700 mb-3">💡 نصائح لحفظ القصيدة</h3>
-                            <ul class="space-y-2 text-gray-700">
-                                <li class="flex items-center gap-2">
-                                    <span class="text-green-500">✓</span>
-                                    <span>اقرأ القصيدة كاملة عدة مرات</span>
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="text-green-500">✓</span>
-                                    <span>احفظ بيتين أو ثلاثة كل يوم</span>
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="text-green-500">✓</span>
-                                    <span>افهم معنى كل بيت قبل حفظه</span>
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="text-green-500">✓</span>
-                                    <span>سمّع لنفسك أو لزميلك</span>
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="text-green-500">✓</span>
-                                    <span>راجع ما حفظته يومياً</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="mt-6 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl p-6 text-center">
-                            <div class="text-4xl mb-2">🎉</div>
-                            <h3 class="text-xl font-bold mb-2">تهانينا! أكملت الدرس بنجاح</h3>
-                            <p>تعلمت قصيدة نصائح طبيب وفهمت معانيها ونصائحها الصحية</p>
-                        </div>
-                    </div>
-
-                    <button onclick="markComplete(6); resetQuiz(); goToSection(0);" class="w-full py-4 bg-gradient-to-r from-teal-500 to-cyan-500 text-white text-xl font-bold rounded-xl hover:from-teal-600 hover:to-cyan-600 transition-all">
-                        العودة للبداية 🔄
-                    </button>
-                </div>
-            `;
-        }
-
-        function renderSummary() {
-            const items = [
-                ['🗺️', 'خريطة الفاحص', 'العمليات العقلية الست وكلمات السؤال وكيف تجيب بدقة'],
-                ['🔑', 'الكلمة المفتاحية', 'مفاتيح المهمة والموضوع والحدود بمثال محلول خطوة خطوة'],
-                ['📖', 'شرح بيتًا بيتًا', 'مع سؤال محتمل وإجابته النموذجية لكل بيت'],
-                ['💊', 'النصائح السبع', 'مرقمة بأبياتها، وجدول: ماذا أفعل كل يوم؟'],
-                ['🏆', 'خطة الحفظ', 'جلسات قصيرة وطريقة البيت التالي وإخفاء الكلمات'],
-                ['✅', 'تدريب الامتحان', '18 سؤالًا متدرجًا ونموذج إجابة منفصل في الآخر'],
-            ];
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 border-2 border-amber-300">
-                        <h2 class="text-2xl font-bold text-teal-800 mb-3 text-center">🗂️ ملخص المذاكرة والامتحان</h2>
-                        <p class="text-gray-700 text-center text-lg mb-6">ملخص «نصائح طبيب» بعين الفاحص الاختباري: كل ما تحتاجه للمذاكرة والاستعداد للامتحان في مكان واحد.</p>
-                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-                            ${items.map(i => `
-                                <div class="bg-white rounded-xl p-5 border-2 border-amber-200 shadow-md text-center">
-                                    <div class="text-4xl mb-2">${i[0]}</div>
-                                    <h3 class="text-lg font-bold text-teal-700 mb-1">${i[1]}</h3>
-                                    <p class="text-gray-600 text-sm">${i[2]}</p>
-                                </div>`).join('')}
-                        </div>
-                        <div class="flex flex-col sm:flex-row gap-4">
-                            <a href="summary.html" class="flex-1 py-4 bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xl font-bold rounded-xl hover:from-teal-700 hover:to-emerald-700 transition-all text-center">📖 قراءة الملخص</a>
-                            <a href="summary.html#print" class="flex-1 py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xl font-bold rounded-xl hover:from-amber-600 hover:to-orange-600 transition-all text-center">🖨️ تنزيل / طباعة PDF</a>
-                        </div>
-                        <p class="text-gray-600 text-center mt-4">للحصول على نسخة PDF: افتح الملخص ثم اضغط زر «طباعة / حفظ PDF» في أعلاه، واختر «حفظ بتنسيق PDF».</p>
-                    </div>
-                    <div class="flex gap-4 lesson-nav-actions">
-                        <button onclick="goToSection(6)" class="flex-1 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition-all">→ السابق</button>
-                        <button onclick="markComplete(7); goToSection(0);" class="flex-1 py-3 bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-bold rounded-xl hover:from-teal-600 hover:to-cyan-600 transition-all">العودة للبداية 🔄</button>
-                    </div>
-                </div>
-            `;
-        }
-
-        function render() {
-            renderNav();
-            updateProgress();
-            
-            const content = document.getElementById('content');
-            switch(state.currentSection) {
-                case 0: content.innerHTML = renderIntroduction(); break;
-                case 1: content.innerHTML = renderPoem(); break;
-                case 2: content.innerHTML = renderExplanation(); break;
-                case 3: content.innerHTML = renderAdvices(); break;
-                case 4: content.innerHTML = renderAnalysis(); break;
-                case 5: content.innerHTML = renderQuiz(); break;
-                case 6: content.innerHTML = renderMemorization(); break;
-                case 7: content.innerHTML = renderSummary(); break;
-                default: content.innerHTML = renderIntroduction();
-            }
-        }
-
-        // Initialize
+// ===== منطق الاختبار (كما كان) =====
+function handleQuizAnswer(optionIndex) {
+    if (state.selectedAnswer !== null) return;
+    state.selectedAnswer = optionIndex;
+    state.isCorrect = optionIndex === quizQuestions[state.currentQuizIndex].correct;
+    if (state.isCorrect) state.score++;
+    state.showResult = true;
+    render();
+}
+function nextQuestion() {
+    if (state.currentQuizIndex < quizQuestions.length - 1) {
+        state.currentQuizIndex++;
+        state.selectedAnswer = null;
+        state.isCorrect = null;
+        state.showResult = false;
         render();
-    </script>
+    } else {
+        state.showCelebration = true;
+        markComplete(5);
+        goToSlide(celebrationSlideIndex);
+    }
+}
+function resetQuiz() {
+    state.currentQuizIndex = 0;
+    state.score = 0;
+    state.selectedAnswer = null;
+    state.isCorrect = null;
+    state.showResult = false;
+    state.showCelebration = false;
+    goToSlide(quizSlideIndex);
+}
+
+// ===== القائمة وملء الشاشة =====
+function toggleMenu(force) {
+    const menu = document.getElementById('menu');
+    const open = force !== undefined ? force : !menu.classList.contains('open');
+    if (open) {
+        document.getElementById('menu-grid').innerHTML = sections.map(s =>
+            `<button class="menu-item" onclick="goToSection(${s.id})">${s.icon} ${s.title}
+             ${state.completedSections.includes(s.id) ? '<span class="done">✓</span>' : ''}</button>`).join('');
+    }
+    menu.classList.toggle('open', open);
+}
+function toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.getElementById('stage').requestFullscreen().catch(() => {});
+}
+
+// ===== لوحة المفاتيح واللمس =====
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { toggleMenu(false); return; }
+    if (document.getElementById('menu').classList.contains('open')) return;
+    if (['ArrowLeft', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); nextSlide(); }
+    else if (['ArrowRight', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prevSlide(); }
+    else if (e.key === 'Home') goToSlide(0);
+    else if (e.key === 'End') goToSlide(slides.length - 1);
+    else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+});
+let touchX = null;
+document.getElementById('stage').addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+document.getElementById('stage').addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 60) { dx < 0 ? nextSlide() : prevSlide(); }
+    touchX = null;
+}, { passive: true });
+
+// البدء من شريحة محددة في الرابط إن وجدت
+const startMatch = location.hash.match(/slide=(\d+)/);
+if (startMatch) state.slide = Math.max(0, Math.min(slides.length - 1, parseInt(startMatch[1], 10) - 1));
+render();
+</script>
 </body>
 </html>
