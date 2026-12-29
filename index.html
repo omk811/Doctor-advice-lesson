@@ -368,6 +368,7 @@
             { id: 4, title: 'التحليل الأدبي', icon: '🔍' },
             { id: 5, title: 'الاختبار', icon: '✅' },
             { id: 6, title: 'الحفظ', icon: '🏆' },
+            { id: 7, title: 'ملخص المذاكرة والامتحان', icon: '🗂️' },
         ];
 
         // أبيات القصيدة
@@ -1002,6 +1003,42 @@
             `;
         }
 
+        function renderSummary() {
+            const items = [
+                ['🗺️', 'خريطة الفاحص', 'العمليات العقلية الست وكلمات السؤال وكيف تجيب بدقة'],
+                ['🔑', 'الكلمة المفتاحية', 'مفاتيح المهمة والموضوع والحدود بمثال محلول خطوة خطوة'],
+                ['📖', 'شرح بيتًا بيتًا', 'مع سؤال محتمل وإجابته النموذجية لكل بيت'],
+                ['💊', 'النصائح السبع', 'مرقمة بأبياتها، وجدول: ماذا أفعل كل يوم؟'],
+                ['🏆', 'خطة الحفظ', 'جلسات قصيرة وطريقة البيت التالي وإخفاء الكلمات'],
+                ['✅', 'تدريب الامتحان', '18 سؤالًا متدرجًا ونموذج إجابة منفصل في الآخر'],
+            ];
+            return `
+                <div class="space-y-6 animate-fadeIn">
+                    <div class="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl p-6 border-2 border-amber-300">
+                        <h2 class="text-2xl font-bold text-teal-800 mb-3 text-center">🗂️ ملخص المذاكرة والامتحان</h2>
+                        <p class="text-gray-700 text-center text-lg mb-6">ملخص «نصائح طبيب» بعين الفاحص الاختباري: كل ما تحتاجه للمذاكرة والاستعداد للامتحان في مكان واحد.</p>
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                            ${items.map(i => `
+                                <div class="bg-white rounded-xl p-5 border-2 border-amber-200 shadow-md text-center">
+                                    <div class="text-4xl mb-2">${i[0]}</div>
+                                    <h3 class="text-lg font-bold text-teal-700 mb-1">${i[1]}</h3>
+                                    <p class="text-gray-600 text-sm">${i[2]}</p>
+                                </div>`).join('')}
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="summary.html" class="flex-1 py-4 bg-gradient-to-r from-teal-600 to-emerald-600 text-white text-xl font-bold rounded-xl hover:from-teal-700 hover:to-emerald-700 transition-all text-center">📖 قراءة الملخص</a>
+                            <a href="summary.html#print" class="flex-1 py-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xl font-bold rounded-xl hover:from-amber-600 hover:to-orange-600 transition-all text-center">🖨️ تنزيل / طباعة PDF</a>
+                        </div>
+                        <p class="text-gray-600 text-center mt-4">للحصول على نسخة PDF: افتح الملخص ثم اضغط زر «طباعة / حفظ PDF» في أعلاه، واختر «حفظ بتنسيق PDF».</p>
+                    </div>
+                    <div class="flex gap-4 lesson-nav-actions">
+                        <button onclick="goToSection(6)" class="flex-1 py-3 bg-gray-200 text-gray-700 font-bold rounded-xl hover:bg-gray-300 transition-all">→ السابق</button>
+                        <button onclick="markComplete(7); goToSection(0);" class="flex-1 py-3 bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-bold rounded-xl hover:from-teal-600 hover:to-cyan-600 transition-all">العودة للبداية 🔄</button>
+                    </div>
+                </div>
+            `;
+        }
+
         function render() {
             renderNav();
             updateProgress();
@@ -1015,6 +1052,7 @@
                 case 4: content.innerHTML = renderAnalysis(); break;
                 case 5: content.innerHTML = renderQuiz(); break;
                 case 6: content.innerHTML = renderMemorization(); break;
+                case 7: content.innerHTML = renderSummary(); break;
                 default: content.innerHTML = renderIntroduction();
             }
         }
